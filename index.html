@@ -1687,7 +1687,7 @@
       } else {
 
         if (shields > 0 && shieldEnabled) { shields--; showFx('방어!', '#ff9900'); }
-        else { officeLv = Math.max(0, officeLv - 1); showFx('실패!', '#ff4a6e'); }
+        else { showFx('실패!', '#ff4a6e'); }
         playFail();
         spawnParticles('#ff4a6e');
       }
@@ -1965,7 +1965,7 @@
       setTimeout(() => { spawnParticles('#b06aff'); spawnParticles('#f5c542'); }, 600);
     }
 
-    const VEND_REQ = { 2: 3, 3: 11 }; // 다음 Lv 업그레이드 최소 maxStage
+    const VEND_REQ = { 2: 3, 3: 9 }; // 다음 Lv 업그레이드 최소 maxStage
     function upgradeVend() {
       if (vendLv >= 3) return;
       const req = VEND_REQ[vendLv + 1];
