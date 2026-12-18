@@ -322,9 +322,15 @@
       min-width: 76px;
       height: 36px;
       padding: 0 12px;
-      background: linear-gradient(135deg, #168c75, #08614f);
-      color: #fff;
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
       font-size: .8rem;
+    }
+
+    .btn-store:hover {
+      background: var(--vend-hover);
+      filter: none;
     }
 
 
@@ -534,8 +540,30 @@
     #timeup-screen.open { display:flex; }
     #timeup-screen h1 { font:2.6rem 'Black Han Sans',sans-serif; color:var(--red); -webkit-text-fill-color:var(--red); background:none; }
     #timeup-screen p { color:var(--text2); font-size:1rem; }
+    .timeup-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: min(660px, 100%);
+    }
+    .timeup-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .timeup-stat-label { color: var(--text2); font-size: .82rem; }
+    .timeup-stat-value { color: var(--gold); font-size: 1.1rem; }
     #btn-timeup-restart { padding:14px 32px; border:0; border-radius:12px; background:#315fa8; color:#fff; font:700 1rem 'Noto Sans KR',sans-serif; }
     body.game-ended #main, body.game-ended #scene-nav { pointer-events:none; }
+
+    @media(max-width:560px) {
+      .timeup-stats { grid-template-columns: 1fr; gap: 8px; max-width: 340px; }
+      .timeup-stat { flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 14px; }
+    }
 
     /* ── 게임 종료 화면 ── */
     #win-screen {
@@ -594,7 +622,7 @@
     h1, [data-theme="light"] h1 { background:none; color:var(--gold); -webkit-text-fill-color:currentColor; }
     .btn-enhance { background:#2463c9; }
     .btn-sell { background:#c58a19; }
-    .btn-store { background:#16836d; }
+
     .btn-modal-ok, #btn-start, #btn-restart { background:#315fa8; }
     .prob-bar-fill { background:var(--blue); }
     .btn, .btn-modal-ok, #btn-start, #btn-restart, .btn-vend-upgrade { text-shadow:none; }
@@ -742,19 +770,20 @@
     .btn-vend-upgrade {
       background: var(--panel2);
       color: var(--text);
-      border: none;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-family: 'Noto Sans KR', sans-serif;
       font-size: .75rem;
       font-weight: 800;
       cursor: pointer;
-      transition: filter .15s;
+      transition: border-color .2s, background .2s;
       margin-left: auto;
       box-sizing: border-box;
       padding: 3px 14px;
     }
 
     .btn-vend-upgrade:hover {
+      border-color: var(--blue);
       background: var(--vend-hover);
     }
 
@@ -830,7 +859,11 @@
     }
 
     .inventory-icon {
-      font-size: 1.1rem;
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
@@ -1191,7 +1224,6 @@
     h1, [data-theme="light"] h1 { background:none !important; color:var(--gold) !important; -webkit-text-fill-color:var(--gold) !important; }
     .btn-enhance { background:#2463c9 !important; }
     .btn-sell { background:#c58a19 !important; }
-    .btn-store { background:#16836d !important; }
     .btn-modal-ok, #btn-start, #btn-restart, #btn-timeup-restart { background:#315fa8 !important; }
     .prob-bar-fill { background:var(--blue) !important; }
     #timeup-screen h1 { color:var(--red) !important; -webkit-text-fill-color:var(--red) !important; }
@@ -1262,7 +1294,7 @@
         <div class="card-title">💸 자판기 <span class="vend-lv-badge" id="vend-lv-text"> Lv.1</span><button class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span id="vend-upgrade-cost">1,000G</span></button></div>
         <div class="vend-row">
           <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
-          <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">10,000G</span></span></button>
+          <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">1,000G</span></span></button>
           <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">30초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span></button>
         </div>
       </div></div>
@@ -1302,7 +1334,11 @@
   <div id="timeup-screen">
     <h1>⏰ 시간 종료</h1>
     <p>제한 시간이 종료되었습니다.</p>
-    <p id="timeup-stats"></p>
+    <div id="timeup-stats" class="timeup-stats">
+      <div class="timeup-stat"><span class="timeup-stat-label">최대 도달 단계</span><strong class="timeup-stat-value" id="timeup-max-stage"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value" id="timeup-failures"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value" id="timeup-gold"></strong></div>
+    </div>
     <button id="btn-timeup-restart" onclick="resetGame()">재입학하기</button>
   </div>
 
@@ -1490,7 +1526,7 @@
         uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 1000 : 2000) + '</span>';
       }
 
-      syncVendButton('vend-btn-shield', vendLv >= 2, buyShield, 2, '10,000G');
+      syncVendButton('vend-btn-shield', vendLv >= 2, buyShield, 2, '1,000G');
       syncVendButton('vend-btn-luck', vendLv >= 3, buyLuckPotion, 3, '15,000G');
 
 
@@ -1566,12 +1602,12 @@
     // ═══════════════════════════════════════════
     function buyShield() {
       if (!gameStarted || gameEnded) return;
-      if (gold < 10000) {
+      if (gold < 1000) {
         playError();
         showFx('골드 부족!', '#ff4a6e');
         return;
       }
-      gold -= 10000; shields++;
+      gold -= 1000; shields++;
       playBuy();
       showFx('구매 성공!', '#4a9eff');
       updateUI();
@@ -1830,8 +1866,9 @@
       gameTimerInterval = null;
       luckInterval = null;
       document.getElementById('exam-modal').classList.remove('open');
-      document.getElementById('timeup-stats').textContent =
-        `최대 도달 단계: ${STAGES[maxStage].name} · 남은 금액: ${fmtG(gold)} · 누적 실패 횟수: ${failureCount}회`;
+      document.getElementById('timeup-max-stage').textContent = STAGES[maxStage].name;
+      document.getElementById('timeup-failures').textContent = `${failureCount}회`;
+      document.getElementById('timeup-gold').textContent = fmtG(gold);
       document.getElementById('timeup-screen').classList.add('open');
       document.body.classList.add('game-ended');
       playError();
@@ -1899,7 +1936,7 @@
       studentListEl.innerHTML = storage.length === 0
         ? '<p class="inventory-empty">보관된 학생이 없습니다</p>'
         : storage.map((item, idx) => `<div class="inventory-card">
-            <div class="inventory-icon">🧑‍🎓</div>
+            <img class="inventory-icon" src="${stageImages[item.stage]}" alt="${STAGES[item.stage].name}">
             <div class="inventory-body">
               <div class="inventory-title">${STAGES[item.stage].name}</div>
               <div class="inventory-meta">${item.stage}단계</div>
