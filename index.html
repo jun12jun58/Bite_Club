@@ -251,9 +251,31 @@
     }
 
     .btn-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       width: 100%;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .action-price {
+      min-height: 1.2em;
+      color: var(--text2);
+      font-size: .8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .action-group .btn {
+      flex: none;
+      width: 100%;
+      height: 58px;
     }
 
     .btn {
@@ -293,17 +315,16 @@
     }
 
 
-    .btn-cost {
-      font-size: .75rem;
-      font-weight: 400;
-      opacity: .85;
-    }
-
-
-
     .btn-store {
+      grid-column: 2;
+      justify-self: end;
+      flex: none;
+      min-width: 76px;
+      height: 36px;
+      padding: 0 12px;
       background: linear-gradient(135deg, #168c75, #08614f);
       color: #fff;
+      font-size: .8rem;
     }
 
 
@@ -575,7 +596,7 @@
     .btn-sell { background:#c58a19; }
     .btn-store { background:#16836d; }
     .btn-modal-ok, #btn-start, #btn-restart, .btn-vend-upgrade { background:#315fa8; }
-    .btn-vend-upgrade { background:#7650a8; }
+    .btn-vend-upgrade { background:#315fa8; }
     .prob-bar-fill { background:var(--blue); }
     .btn, .btn-modal-ok, #btn-start, #btn-restart, .btn-vend-upgrade { text-shadow:none; }
 
@@ -1143,9 +1164,10 @@
       #student-display { padding:14px 4px; gap:10px; }
       #student-image-box { width:132px; height:132px; }
       #student-name { font-size:1.35rem; }
-      .btn-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .btn-row { gap:8px; }
       .btn { min-height:58px; height:auto; padding:9px 5px; font-size:.88rem; }
-      .btn-cost { font-size:.68rem; }
+      .action-price { font-size:.7rem; }
+      .btn-store { min-height:36px; height:36px; padding:0 12px; }
 
       .btn-vend { min-height:64px; padding:10px; }
 
@@ -1172,7 +1194,7 @@
     .btn-sell { background:#c58a19 !important; }
     .btn-store { background:#16836d !important; }
     .btn-modal-ok, #btn-start, #btn-restart, #btn-timeup-restart { background:#315fa8 !important; }
-    .btn-vend-upgrade { background:#7650a8 !important; }
+    .btn-vend-upgrade { background:#315fa8 !important; }
     .prob-bar-fill { background:var(--blue) !important; }
     #timeup-screen h1 { color:var(--red) !important; -webkit-text-fill-color:var(--red) !important; }
   </style>
@@ -1195,7 +1217,7 @@
       </div>
       <div class="game-timer-top" aria-live="off">
         <span>남은 시간</span>
-        <span id="game-timer-value">05:00</span>
+        <span id="game-timer-value">03:00</span>
         <div class="game-timer-track"><div class="game-timer-fill" id="game-timer-fill"></div></div>
       </div>
     </div>
@@ -1217,8 +1239,14 @@
             <div id="student-name">잼민이</div><div id="student-grade">단계 0 / 24</div>
             <div class="prob-bar-wrap"><div class="prob-bar-label"><span>강화 성공 확률</span><span id="prob-text">100%</span></div><div class="prob-bar"><div class="prob-bar-fill" id="prob-fill" style="width:100%"></div></div></div>
             <div class="btn-row">
-              <button class="btn btn-enhance" id="btn-enhance" onclick="doEnhance()">강화<br><span class="btn-cost" id="enhance-cost-label">비용: 10G</span></button>
-              <button class="btn btn-sell" id="btn-sell" onclick="doSell()">판매<br><span class="btn-cost" id="sell-price-label">판매가: 5G</span></button>
+              <div class="action-group">
+                <span class="action-price" id="enhance-cost-label">필요 비용: 10G</span>
+                <button class="btn btn-enhance" id="btn-enhance" onclick="doEnhance()">강화</button>
+              </div>
+              <div class="action-group">
+                <span class="action-price" id="sell-price-label">판매가: 5G</span>
+                <button class="btn btn-sell" id="btn-sell" onclick="doSell()">판매</button>
+              </div>
               <button class="btn btn-store btn-off" id="btn-store" onclick="storeStudent()">보관</button>
             </div>
           </div>
@@ -1237,7 +1265,7 @@
         <div class="vend-row">
           <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
           <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">10,000G</span></span></button>
-          <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">30초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">120,000G</span></span></button>
+          <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">30초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span></button>
         </div>
       </div></div>
     </section>
@@ -1376,7 +1404,8 @@
     let selectedChoice = null;
     let gameStarted = false;
     let gameEnded = false;
-    let gameTimeRemaining = 300000;
+    const GAME_TIME_LIMIT = 180000;
+    let gameTimeRemaining = GAME_TIME_LIMIT;
     let gameTimerInterval = null;
     let gameTimerDeadline = null;
 
@@ -1430,7 +1459,7 @@
       const effectProb = next ? Math.min(100, next.prob * (luckActive ? 2 : 1)) : 0;
       document.getElementById('btn-enhance').classList.toggle('btn-off', isLast);
       if (next) {
-        document.getElementById('enhance-cost-label').textContent = `비용: ${fmtG(next.cost)}`;
+        document.getElementById('enhance-cost-label').textContent = `필요 비용: ${fmtG(next.cost)}`;
         document.getElementById('prob-text').textContent = effectProb + '%';
         document.getElementById('prob-fill').style.width = effectProb + '%';
       } else {
@@ -1464,7 +1493,7 @@
       }
 
       syncVendButton('vend-btn-shield', vendLv >= 2, buyShield, 2, '10,000G');
-      syncVendButton('vend-btn-luck', vendLv >= 3, buyLuckPotion, 3, '120,000G');
+      syncVendButton('vend-btn-luck', vendLv >= 3, buyLuckPotion, 3, '15,000G');
 
 
       // 보관함
@@ -1553,12 +1582,12 @@
     function buyLuckPotion() {
       if (!gameStarted || gameEnded) return;
       if (luckActive) { showFx('🍺 ' + luckRemaining + '초 남음', '#b06aff'); return; }
-      if (gold < 120000) {
+      if (gold < 15000) {
         playError();
         showFx('골드 부족!', '#ff4a6e');
         return;
       }
-      gold -= 120000;
+      gold -= 15000;
       luckActive = true;
       luckRemaining = 30;
       playLuckStart();
@@ -1766,7 +1795,7 @@
     }
 
     // ═══════════════════════════════════════════
-    //  5분 제한 시간
+    //  3분 제한 시간
     // ═══════════════════════════════════════════
     function updateGameTimerUI() {
       const value = document.getElementById('game-timer-value');
@@ -1776,7 +1805,7 @@
       const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
       const secondsText = String(seconds % 60).padStart(2, '0');
       value.textContent = `${minutesText}:${secondsText}`;
-      fill.style.width = `${Math.max(0, gameTimeRemaining / 300000 * 100)}%`;
+      fill.style.width = `${Math.max(0, gameTimeRemaining / GAME_TIME_LIMIT * 100)}%`;
       if (gameTimeRemaining <= 60000) value.style.color = 'var(--red)';
       else value.style.color = 'var(--gold)';
     }
@@ -1950,7 +1979,7 @@
       luckRemaining = 0;
       if (luckInterval) clearInterval(luckInterval);
       luckInterval = null;
-      gameTimeRemaining = 300000;
+      gameTimeRemaining = GAME_TIME_LIMIT;
       gameEnded = false;
       document.body.classList.remove('game-ended');
       document.getElementById('win-screen').classList.remove('open');
