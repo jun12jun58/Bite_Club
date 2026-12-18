@@ -1233,7 +1233,7 @@
     <section class="scene" id="store-scene" aria-labelledby="store-scene-title">
       <div class="scene-heading"><h2 id="store-scene-title">🛒 매점</h2><p>필요한 아이템을 구매하고 자판기를 강화합니다.</p></div>
       <div class="scene-content single-scene-card"><div class="card">
-        <div class="card-title">💸 자판기 <span class="vend-lv-badge" id="vend-lv-text"> Lv.1</span><button class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span id="vend-upgrade-cost">30,000G</span></button></div>
+        <div class="card-title">💸 자판기 <span class="vend-lv-badge" id="vend-lv-text"> Lv.1</span><button class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span id="vend-upgrade-cost">1,000G</span></button></div>
         <div class="vend-row">
           <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
           <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">10,000G</span></span></button>
@@ -1275,7 +1275,7 @@
   <!-- 제한 시간 종료 -->
   <div id="timeup-screen">
     <h1>⏰ 시간 종료</h1>
-    <p>5분 안에 졸업하지 못했습니다.</p>
+    <p>실패가 아니라 제한 시간이 종료되었습니다.</p>
     <p id="timeup-stats"></p>
     <button id="btn-timeup-restart" onclick="resetGame()">다시 도전하기</button>
   </div>
@@ -1299,12 +1299,12 @@
     <div class="settings-row">
       <div class="settings-label"><span>🎵 배경음악</span><span id="bgm-vol-label">25%</span></div>
       <input type="range" class="settings-slider" min="0" max="1" step="0.02" value="0.3"
-        oninput="setBgmVol(this.value)">
+        oninput="setBgmVol(this.value)" onchange="playClick()">
     </div>
     <div class="settings-row">
       <div class="settings-label"><span>🔊 효과음</span><span id="sfx-vol-label">70%</span></div>
       <input type="range" class="settings-slider" min="0" max="1" step="0.02" value="0.5"
-        oninput="setSfxVol(this.value)">
+        oninput="setSfxVol(this.value)" onchange="playClick()">
     </div>
   </div>
   <!-- 소리 -->
@@ -1362,6 +1362,7 @@
     let gold = 10000;
     let stage = 0;
     let shields = 0;
+    let failureCount = 0;
     let vendLv = 1;
     let storage = [];
     let maxStage = 0;
@@ -1400,6 +1401,13 @@
       return n.toLocaleString('ko-KR') + 'G';
     }
 
+    function getSellPrice(stageIndex) {
+      const basePrice = Math.ceil(STAGES[stageIndex].sell * 1.1);
+      const upgradeCost = STAGES.slice(1, stageIndex + 1)
+        .reduce((total, stageData) => total + stageData.cost, 0);
+      return Math.max(basePrice, upgradeCost);
+    }
+
     // ═══════════════════════════════════════════
     //  UI 업데이트
     // ═══════════════════════════════════════════
@@ -1434,7 +1442,7 @@
       // 판매
       const sellable = s.sellable && stage > 0;
       document.getElementById('btn-sell').classList.toggle('btn-off', !sellable);
-      document.getElementById('sell-price-label').textContent = sellable ? `판매가: ${fmtG(s.sell)}` : '-';
+      document.getElementById('sell-price-label').textContent = sellable ? `판매가: ${fmtG(getSellPrice(stage))}` : '-';
 
       // 에너지 드링크 배지
       const badge = document.getElementById('luck-badge');
@@ -1452,7 +1460,7 @@
         const req = VEND_REQ[vendLv + 1];
         uvBtn.innerHTML = '조건: ' + STAGES[req].name + ' 도달 <span class="vend-req-badge">미충족</span>';
       } else {
-        uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 10000 : 150000) + '</span>';
+        uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 1000 : 2000) + '</span>';
       }
 
       syncVendButton('vend-btn-shield', vendLv >= 2, buyShield, 2, '10,000G');
@@ -1487,6 +1495,7 @@
           showWin();
         }
       } else {
+        failureCount++;
         if (shields > 0) {
           shields--; showFx('방어!', '#ff9900');
         } else {
@@ -1502,7 +1511,7 @@
       if (!gameStarted || gameEnded) return;
       const s = STAGES[stage];
       if (!s.sellable || stage === 0) return;
-      const earned = s.sell;
+      const earned = getSellPrice(stage);
       gold += earned;
       playSell();
       showFx('+' + fmtG(earned), '#f5c542');
@@ -1646,6 +1655,7 @@
           document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
           btn.classList.add('selected');
           selectedChoice = i;
+          playClick();
         };
         cont.appendChild(btn);
       });
@@ -1660,6 +1670,7 @@
       if (selectedChoice === null) {
         document.getElementById('exam-result').textContent = '답을 선택해주세요.';
         document.getElementById('exam-result').style.color = 'var(--text)';
+        playError();
         return;
       }
       const correct = selectedChoice === examData.answer;
@@ -1681,6 +1692,7 @@
 
     function closeExam() {
       document.getElementById('exam-modal').classList.remove('open');
+      playClick();
     }
 
 
@@ -1791,7 +1803,8 @@
       gameTimerInterval = null;
       luckInterval = null;
       document.getElementById('exam-modal').classList.remove('open');
-      document.getElementById('timeup-stats').textContent = `최대 도달 단계: ${STAGES[maxStage].name} · 보유 골드: ${fmtG(gold)}`;
+      document.getElementById('timeup-stats').textContent =
+        `최대 도달 단계: ${STAGES[maxStage].name} · 남은 금액: ${fmtG(gold)} · 누적 실패 횟수: ${failureCount}회`;
       document.getElementById('timeup-screen').classList.add('open');
       document.body.classList.add('game-ended');
       playError();
@@ -1826,13 +1839,13 @@
         showFx(STAGES[req].name + ' 도달 필요', '#ff9900');
         return;
       }
-      const cost = vendLv === 1 ? 10000 : 150000;
+      const cost = vendLv === 1 ? 1000 : 2000;
       if (gold < cost) { playError(); showFx('골드 부족!', '#ff4a6e'); return; }
       gold -= cost; vendLv++;
       playBigSuccess(); showFx('자판기 Lv.' + vendLv + '!', '#f5c542'); spawnParticles('#f5c542');
       updateUI();
     }
-    function vendLocked(lv) { showFx('Lv.' + lv + ' 필요', '#ff9900'); }
+    function vendLocked(lv) { playError(); showFx('Lv.' + lv + ' 필요', '#ff9900'); }
     function storeStudent() {
       if (!gameStarted || gameEnded) return;
       if (stage === 0) return;
@@ -1868,6 +1881,7 @@
           </div>`).join('');
     }
     function startGame() {
+      playClick();
       const startScreen = document.getElementById('start-screen');
       if (startScreen) {
         startScreen.classList.add('hidden');
@@ -1924,9 +1938,11 @@
       btn.style.borderColor = '';
     }
     function resetGame() {
-      gold = 100000;
+      playClick();
+      gold = 10000;
       stage = 0;
       shields = 0;
+      failureCount = 0;
       vendLv = 1;
       storage = [];
       maxStage = 0;
