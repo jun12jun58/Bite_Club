@@ -1392,30 +1392,30 @@
     // ═══════════════════════════════════════════
     const STAGES = [
       { name: '잼민이', cost: 0, prob: 100, sell: 0, sellable: false },
-      { name: '어린이', cost: 5, prob: 100, sell: 3, sellable: true },
-      { name: '유치원생', cost: 10, prob: 98, sell: 12, sellable: true },
-      { name: '학생', cost: 20, prob: 96, sell: 35, sellable: true },
-      { name: '우등생', cost: 30, prob: 92, sell: 100, sellable: true },
-      { name: '공부하는 학생', cost: 35, prob: 88, sell: 200, sellable: true },
-      { name: '공부하는 우등생', cost: 50, prob: 82, sell: 500, sellable: true },
-      { name: '선생을 꿈꾸는 학생', cost: 100, prob: 78, sell: 750, sellable: true },
-      { name: '수능을 보는 학생', cost: 300, prob: 64, sell: 1800, sellable: true },
-      { name: '대학생', cost: 800, prob: 55, sell: 4500, sellable: true },
-      { name: '대학원생', cost: 1500, prob: 45, sell: 9500, sellable: true },
-      { name: '선생', cost: 3000, prob: 35, sell: 25000, sellable: true },
-      { name: '교감', cost: 7000, prob: 30, sell: 75000, sellable: true },
-      { name: '교장', cost: 8000, prob: 25, sell: 100000, sellable: true },
-      { name: '강사', cost: 9000, prob: 24, sell: 160000, sellable: true },
-      { name: '교수', cost: 10000, prob: 22, sell: 250000, sellable: true },
-      { name: '교육부장관', cost: 20000, prob: 21, sell: 480000, sellable: true },
-      { name: '교권 보호국', cost: 50000, prob: 20, sell: 1900000, sellable: true },
-      { name: '대통령', cost: 90000, prob: 18, sell: 7500000, sellable: true },
-      { name: '신', cost: 100000, prob: 16, sell: 55000000, sellable: true },
-      { name: '멋진 학생', cost: 750000, prob: 14, sell: 720000000, sellable: true },
-      { name: '강력한 학생', cost: 6000000, prob: 12, sell: 100000000000, sellable: true },
-      { name: '위대한 학생', cost: 15000000, prob: 10, sell: 300000000000, sellable: true },
-      { name: '역사에 남을 학생', cost: 40000000, prob: 8, sell: 700000000000, sellable: true },
-      { name: '용인고 졸업장', cost: 100000000, prob: 5, sell: 0, sellable: false },
+      { name: '어린이', cost: 5, prob: 100, sell: 10, sellable: true },
+      { name: '유치원생', cost: 10, prob: 98, sell: 25, sellable: true },
+      { name: '학생', cost: 20, prob: 96, sell: 50, sellable: true },
+      { name: '우등생', cost: 30, prob: 92, sell: 140, sellable: true },
+      { name: '공부하는 학생', cost: 35, prob: 88, sell: 280, sellable: true },
+      { name: '공부하는 우등생', cost: 50, prob: 82, sell: 700, sellable: true },
+      { name: '선생을 꿈꾸는 학생', cost: 100, prob: 78, sell: 1050, sellable: true },
+      { name: '수능을 보는 학생', cost: 300, prob: 64, sell: 2500, sellable: true },
+      { name: '대학생', cost: 800, prob: 55, sell: 6000, sellable: true },
+      { name: '대학원생', cost: 1500, prob: 45, sell: 12500, sellable: true },
+      { name: '선생', cost: 3000, prob: 35, sell: 33000, sellable: true },
+      { name: '교감', cost: 7000, prob: 30, sell: 95000, sellable: true },
+      { name: '교장', cost: 8000, prob: 25, sell: 125000, sellable: true },
+      { name: '강사', cost: 9000, prob: 24, sell: 200000, sellable: true },
+      { name: '교수', cost: 10000, prob: 22, sell: 320000, sellable: true },
+      { name: '교육부장관', cost: 20000, prob: 21, sell: 620000, sellable: true },
+      { name: '교권 보호국', cost: 50000, prob: 20, sell: 2500000, sellable: true },
+      { name: '대통령', cost: 90000, prob: 18, sell: 10000000, sellable: true },
+      { name: '신', cost: 100000, prob: 16, sell: 75000000, sellable: true },
+      { name: '멋진 학생', cost: 750000, prob: 14, sell: 1000000000, sellable: true },
+      { name: '강력한 학생', cost: 6000000, prob: 12, sell: 150000000000, sellable: true },
+      { name: '위대한 학생', cost: 15000000, prob: 10, sell: 450000000000, sellable: true },
+      { name: '역사에 남을 학생', cost: 40000000, prob: 8, sell: 1000000000000, sellable: true },
+      { name: '용인고 졸업장', cost: 100000000, prob: 4, sell: 0, sellable: false },
     ];
 
     // ═══════════════════════════════════════════
@@ -1465,10 +1465,7 @@
     }
 
     function getSellPrice(stageIndex) {
-      const basePrice = Math.ceil(STAGES[stageIndex].sell * 1.1);
-      const upgradeCost = STAGES.slice(1, stageIndex + 1)
-        .reduce((total, stageData) => total + stageData.cost, 0);
-      return Math.max(basePrice, upgradeCost);
+      return STAGES[stageIndex].sell;
     }
 
     // ═══════════════════════════════════════════
