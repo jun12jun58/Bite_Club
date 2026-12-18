@@ -25,9 +25,7 @@
       /* 버튼 그라디언트 */
       --btn-enhance-a: #1a6eff; --btn-enhance-b: #0040cc;
       --btn-sell-a: #f5c542;    --btn-sell-b: #c09020;    --btn-sell-text: #111;
-      --btn-office-a: #6a1fb0;  --btn-office-b: #430c80;
       --btn-upgrade-a: #b06aff; --btn-upgrade-b: #7040d0;
-      --btn-dissolve-a: #b06aff;--btn-dissolve-b: #7040d0;
       --btn-start-a: #1a6eff;   --btn-start-b: #0040cc;
       --modal-ok-a: #1a6eff;    --modal-ok-b: #0040cc;
       --vend-hover: #1a2040;
@@ -96,39 +94,10 @@
       align-items: center;
     }
 
-    .loan-timer-top {
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 4px 12px;
-      font-size: .76rem;
-      color: var(--text2);
-    }
-
-    .loan-timer-track {
-      grid-column: 1 / -1;
-      height: 5px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: var(--panel2);
-    }
-
-    .loan-timer-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--gold);
-      transition: width .1s linear;
-    }
-
-    #loan-timer-value {
-      color: var(--gold);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .game-timer-top { margin-top:10px; padding-top:9px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 12px; font-size:.8rem; color:var(--text2); }
+    #game-timer-value { color:var(--gold); font-weight:900; font-size:1rem; font-variant-numeric:tabular-nums; }
+    .game-timer-track { grid-column:1 / -1; height:6px; overflow:hidden; border-radius:99px; background:var(--panel2); }
+    .game-timer-fill { width:100%; height:100%; border-radius:inherit; background:var(--gold); transition:width .1s linear; }
 
     .stat-block {
       display: flex;
@@ -330,139 +299,13 @@
       opacity: .85;
     }
 
-    #office-lv {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--purple);
-    }
 
-    #office-info {
-      font-size: .8rem;
-      color: var(--text2);
-      margin-bottom: 10px;
-    }
-
-    /* ── 행정실 대출 ── */
-    .loan-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .loan-stat {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      min-width: 0;
-    }
-
-    .loan-stat-label {
-      display: block;
-      color: var(--text2);
-      font-size: .75rem;
-      margin-bottom: 4px;
-    }
-
-    .loan-stat-value {
-      display: block;
-      font-size: .95rem;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .loan-note {
-      color: var(--text2);
-      font-size: .76rem;
-      line-height: 1.4;
-      margin: 6px 0 10px;
-    }
-
-    .loan-input {
-      width: 100%;
-      padding: 11px 12px;
-      margin: 5px 0 8px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--panel2);
-      color: var(--text);
-      font: inherit;
-      font-size: .9rem;
-    }
-
-    .loan-action {
-      width: 100%;
-      padding: 11px 12px;
-      border: 0;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #287a65, #145344);
-      color: #fff;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .loan-action.secondary {
-      background: linear-gradient(135deg, #526b9d, #35466d);
-    }
-
-    .loan-action:disabled {
-      opacity: .4;
-      cursor: default;
-    }
-
-    .loan-section-label {
-      display: block;
-      margin-top: 12px;
-      font-size: .82rem;
-      font-weight: 700;
-    }
-
-    #loan-message {
-      min-height: 20px;
-      margin-top: 8px;
-      color: var(--gold);
-      font-size: .78rem;
-    }
 
     .btn-store {
       background: linear-gradient(135deg, #168c75, #08614f);
       color: #fff;
     }
 
-    .btn-office-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-office {
-      flex: 1;
-      padding: 12px 0;
-      height: 70px;
-      background: linear-gradient(135deg, var(--btn-office-a), var(--btn-office-b));
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 700;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: filter .15s, transform .1s;
-    }
-
-    .btn-office:active {
-      transform: scale(.97);
-    }
-
-    .btn-office:hover {
-      filter: brightness(1.2);
-    }
-
-    .office-prob-bar-wrap {
-      width: 100%;
-      margin-bottom: 10px;
-    }
 
     .vend-row {
       display: flex;
@@ -665,6 +508,14 @@
       filter: brightness(1.1);
     }
 
+
+    #timeup-screen { display:none; position:fixed; inset:0; z-index:310; background:var(--win-bg); align-items:center; justify-content:center; flex-direction:column; gap:18px; text-align:center; padding:24px; }
+    #timeup-screen.open { display:flex; }
+    #timeup-screen h1 { font:2.6rem 'Black Han Sans',sans-serif; color:var(--red); -webkit-text-fill-color:var(--red); background:none; }
+    #timeup-screen p { color:var(--text2); font-size:1rem; }
+    #btn-timeup-restart { padding:14px 32px; border:0; border-radius:12px; background:#315fa8; color:#fff; font:700 1rem 'Noto Sans KR',sans-serif; }
+    body.game-ended #main, body.game-ended #scene-nav { pointer-events:none; }
+
     /* ── 게임 종료 화면 ── */
     #win-screen {
       display: none;
@@ -717,6 +568,17 @@
 
 
 
+
+    /* 라이트 버전: 버튼과 주요 텍스트의 과한 그라데이션을 줄입니다. */
+    h1, [data-theme="light"] h1 { background:none; color:var(--gold); -webkit-text-fill-color:currentColor; }
+    .btn-enhance { background:#2463c9; }
+    .btn-sell { background:#c58a19; }
+    .btn-store { background:#16836d; }
+    .btn-modal-ok, #btn-start, #btn-restart, .btn-vend-upgrade { background:#315fa8; }
+    .btn-vend-upgrade { background:#7650a8; }
+    .prob-bar-fill { background:var(--blue); }
+    .btn, .btn-modal-ok, #btn-start, #btn-restart, .btn-vend-upgrade { text-shadow:none; }
+
     @media(max-width:720px) {
       #main {
         grid-template-columns: 1fr;
@@ -753,9 +615,7 @@
       /* 버튼 그라디언트 — 라이트용 */
       --btn-enhance-a: #2563eb; --btn-enhance-b: #1d4ed8;
       --btn-sell-a: #d97706;    --btn-sell-b: #b45309;    --btn-sell-text: #fff;
-      --btn-office-a: #7c3aed;  --btn-office-b: #5b21b6;
       --btn-upgrade-a: #7c3aed; --btn-upgrade-b: #5b21b6;
-      --btn-dissolve-a: #7c3aed;--btn-dissolve-b: #5b21b6;
       --btn-start-a: #2563eb;   --btn-start-b: #1d4ed8;
       --modal-ok-a: #2563eb;    --modal-ok-b: #1d4ed8;
       --vend-hover: #e8edf8;
@@ -795,9 +655,6 @@
       background: rgba(22, 163, 74, .08);
     }
 
-    [data-theme="light"] #enhance-frag-label {
-      color: var(--purple);
-    }
     [data-theme="light"] #win-screen h2 { color: var(--text); }
     [data-theme="light"] #win-screen p  { color: var(--text2); }
     [data-theme="light"] #scene-nav { box-shadow:0 3px 12px rgba(0,0,0,.08); }
@@ -823,47 +680,7 @@
       pointer-events: none;
     }
 
-    .btn-office.btn-off {
-      background: var(--panel2) !important;
-      color: var(--text2) !important;
-      cursor: default;
-      border: 1px solid var(--border);
-      pointer-events: none;
-    }
 
-    /* ── 분해 버튼 ── */
-    .btn-dissolve-cur {
-      flex: 1;
-      background: linear-gradient(135deg, var(--btn-dissolve-a), var(--btn-dissolve-b));
-      border: 1px solid transparent;
-      color: #fff;
-      border-radius: 10px;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 700;
-      font-size: .88rem;
-      cursor: pointer;
-      transition: filter .15s, transform .1s;
-      padding: 12px 0;
-    }
-
-    .btn-dissolve-cur:hover {
-      filter: brightness(1.15);
-    }
-
-    .btn-dissolve-cur:active {
-      transform: scale(.97);
-    }
-
-    .btn-dissolve-cur.btn-off {
-      background: var(--panel2) !important;
-      color: var(--text2) !important;
-      border: 1px solid var(--border);
-      cursor: default !important;
-      filter: none !important;
-      pointer-events: none;
-    }
-
-    /* ── 휴지 토글 pill ── */
     .shield-pill {
       float: right;
       padding: 4px 10px;
@@ -966,13 +783,8 @@
       color: var(--text2);
     }
 
-    /* ── 강화 버튼 조각 레이블 ── */
-    #enhance-frag-label {
-      color: #d4a0ff;
-    }
 
-
-    /* ── 보관함 ── */
+/* ── 보관함 ── */
     .inventory-empty {
       font-size: .8rem;
       color: var(--text2);
@@ -1293,7 +1105,7 @@
 
     /* ── 메뉴바 및 실제 장면 레이아웃 ── */
     #scene-nav {
-      position:sticky; top:0; z-index:50; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+      position:sticky; top:0; z-index:50; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
       gap:6px; width:min(1100px,calc(100% - 32px)); margin:12px auto 0; padding:7px;
       background:var(--panel); border:1px solid var(--border); border-radius:14px;
       box-shadow:0 5px 18px rgba(0,0,0,.16);
@@ -1317,8 +1129,7 @@
     .single-scene-card { max-width:720px; }
     .scene .card { width:100%; }
     .scene .card-title { min-height:36px; }
-    .loan-actions-row { display:flex; gap:8px; }
-    .loan-actions-row > * { flex:1; min-width:0; }
+
     @media(max-width:720px) {
       #scene-nav { width:calc(100% - 20px); margin:10px auto 0; gap:3px; padding:5px; }
       .scene-tab { min-height:52px; flex-direction:column; gap:2px; padding:5px 2px; font-size:.72rem; }
@@ -1335,15 +1146,15 @@
       .btn-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .btn { min-height:58px; height:auto; padding:9px 5px; font-size:.88rem; }
       .btn-cost { font-size:.68rem; }
-      .btn-office { min-height:58px; height:auto; padding:12px 8px; }
+
       .btn-vend { min-height:64px; padding:10px; }
-      .loan-summary { gap:6px; }
-      .loan-stat { padding:9px 7px; }
-      .loan-stat-value { font-size:.83rem; }
-      .loan-note { font-size:.72rem; }
-      .loan-action { min-height:46px; padding:11px 8px; font-size:.84rem; }
-      .loan-input { min-height:46px; font-size:16px; }
-      .loan-actions-row { gap:7px; }
+
+
+
+
+
+
+
       #settings-btn { right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); width:44px; height:44px; }
       #settings-panel { right:12px; bottom:calc(68px + env(safe-area-inset-bottom)); width:min(260px,calc(100vw - 24px)); }
       .modal-bg { padding:12px; }
@@ -1352,9 +1163,18 @@
     @media(max-width:360px) {
       .scene-tab { font-size:.66rem; }
       .scene-tab span { font-size:1rem; }
-      .loan-summary { grid-template-columns:1fr 1fr; }
+
     }
 
+    /* 모든 버튼과 주요 제목은 단색으로 표시합니다. */
+    h1, [data-theme="light"] h1 { background:none !important; color:var(--gold) !important; -webkit-text-fill-color:var(--gold) !important; }
+    .btn-enhance { background:#2463c9 !important; }
+    .btn-sell { background:#c58a19 !important; }
+    .btn-store { background:#16836d !important; }
+    .btn-modal-ok, #btn-start, #btn-restart, #btn-timeup-restart { background:#315fa8 !important; }
+    .btn-vend-upgrade { background:#7650a8 !important; }
+    .prob-bar-fill { background:var(--blue) !important; }
+    #timeup-screen h1 { color:var(--red) !important; -webkit-text-fill-color:var(--red) !important; }
   </style>
 </head>
 
@@ -1373,19 +1193,17 @@
           <span class="stat-val" id="max-stage-display">잼민이</span>
         </div>
       </div>
-      <div class="loan-timer-top" aria-live="off">
-        <span id="loan-timer-label">이자 발생 주기</span>
-        <span id="loan-timer-value">대출 후 시작</span>
-        <div class="loan-timer-track"><div class="loan-timer-fill" id="loan-timer-fill"></div></div>
+      <div class="game-timer-top" aria-live="off">
+        <span>남은 시간</span>
+        <span id="game-timer-value">05:00</span>
+        <div class="game-timer-track"><div class="game-timer-fill" id="game-timer-fill"></div></div>
       </div>
     </div>
   </header>
 
   <nav id="scene-nav" aria-label="학교 메뉴">
     <button class="scene-tab active" data-scene="student-scene" onclick="switchScene('student-scene')"><span>🎓</span><b>학생 강화</b></button>
-    <button class="scene-tab" data-scene="office-scene" onclick="switchScene('office-scene')"><span>🏫</span><b>교무실</b></button>
     <button class="scene-tab" data-scene="store-scene" onclick="switchScene('store-scene')"><span>🛒</span><b>매점</b></button>
-    <button class="scene-tab" data-scene="admin-scene" onclick="switchScene('admin-scene')"><span>🏢</span><b>행정실</b></button>
   </nav>
 
   <main id="main" class="scene-container">
@@ -1399,29 +1217,17 @@
             <div id="student-name">잼민이</div><div id="student-grade">단계 0 / 24</div>
             <div class="prob-bar-wrap"><div class="prob-bar-label"><span>강화 성공 확률</span><span id="prob-text">100%</span></div><div class="prob-bar"><div class="prob-bar-fill" id="prob-fill" style="width:100%"></div></div></div>
             <div class="btn-row">
-              <button class="btn btn-enhance" id="btn-enhance" onclick="doEnhance()">강화<br><span class="btn-cost" id="enhance-cost-label">비용: 10G</span><span class="btn-cost" id="enhance-frag-label" style="display:none;"></span></button>
+              <button class="btn btn-enhance" id="btn-enhance" onclick="doEnhance()">강화<br><span class="btn-cost" id="enhance-cost-label">비용: 10G</span></button>
               <button class="btn btn-sell" id="btn-sell" onclick="doSell()">판매<br><span class="btn-cost" id="sell-price-label">판매가: 5G</span></button>
-              <button class="btn btn-dissolve-cur btn-off" id="btn-dissolve-cur" onclick="dissolveCurrentStudent()">분해<br><span class="btn-cost" id="dissolve-frag-label">조각 3~6개</span></button>
               <button class="btn btn-store btn-off" id="btn-store" onclick="storeStudent()">보관</button>
             </div>
           </div>
         </div>
         <div class="card" id="storage-card">
           <div class="card-title">보관함</div>
-          <div class="storage-tabs"><button class="storage-tab active" id="tab-students" onclick="switchInventoryTab('students')">학생</button><button class="storage-tab" id="tab-frags" onclick="switchInventoryTab('frags')">조각</button></div>
           <div class="storage-pane active" id="pane-students"><div id="stored-student-list" class="inventory-list"><p class="inventory-empty">보관된 학생이 없습니다</p></div></div>
-          <div class="storage-pane" id="pane-frags"><div id="fragment-list" class="inventory-list"><p class="inventory-empty">보유 조각이 없습니다</p></div></div>
         </div>
       </div>
-    </section>
-
-    <section class="scene" id="office-scene" aria-labelledby="office-scene-title">
-      <div class="scene-heading"><h2 id="office-scene-title">🏫 교무실</h2><p>교무실을 강화해 자동 수입을 늘립니다.</p></div>
-      <div class="scene-content single-scene-card"><div class="card">
-        <div class="card-title">🏫 교무실 강화</div><div id="office-lv">Lv.0 — 수입 없음</div><div id="office-info">다음: Lv.1 — 5G/s</div>
-        <div class="office-prob-bar-wrap"><div class="prob-bar-label"><span>강화 성공 확률</span><span id="office-prob-text">95%</span></div><div class="prob-bar"><div class="prob-bar-fill" id="office-prob-fill" style="width:95%"></div></div></div>
-        <div class="btn-office-row"><button class="btn-office" id="btn-office" onclick="upgradeOffice()">🔧 교무실 강화<br><span style="font-size:.75rem;font-weight:400;opacity:.85;" id="office-cost-label">비용: 100G</span></button></div>
-      </div></div>
     </section>
 
     <section class="scene" id="store-scene" aria-labelledby="store-scene-title">
@@ -1429,7 +1235,6 @@
       <div class="scene-content single-scene-card"><div class="card">
         <div class="card-title">💸 자판기 <span class="vend-lv-badge" id="vend-lv-text"> Lv.1</span><button class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span id="vend-upgrade-cost">30,000G</span></button></div>
         <div class="vend-row">
-          <button class="btn-vend" onclick="buyFragment()"><div class="vend-info"><span class="vend-name">🥖 조각빵</span><span class="vend-desc">어린이~강사 조각 랜덤 획득</span></div><span class="vend-price">1,000G</span></button>
           <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
           <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">10,000G</span></span></button>
           <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">30초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">120,000G</span></span></button>
@@ -1437,27 +1242,6 @@
       </div></div>
     </section>
 
-    <section class="scene" id="admin-scene" aria-labelledby="admin-scene-title">
-      <div class="scene-heading"><h2 id="admin-scene-title">🏢 행정실</h2></div>
-      <div class="scene-content single-scene-card"><div class="card" id="administration-card">
-        <div class="card-title">🏢 학급비 대출</div>
-        <div class="loan-summary"><div class="loan-stat"><span class="loan-stat-label">처음 빌린 금액</span><span class="loan-stat-value" id="loan-original-display">0G</span></div><div class="loan-stat"><span class="loan-stat-label">현재 상환 금액</span><span class="loan-stat-value" id="loan-total-display">0G</span></div></div>
-        <div class="loan-note" id="loan-rate-display">이자율 1% / 30초</div>
-        <label class="loan-section-label" for="loan-amount-input">대출 금액</label>
-        <select class="loan-input" id="loan-amount-input">
-          <option value="100000">100,000G</option>
-          <option value="1000000">1,000,000G</option>
-          <option value="10000000">10,000,000G</option>
-          <option value="100000000">100,000,000G</option>
-          <option value="1000000000">1,000,000,000G</option>
-        </select>
-        <button class="loan-action" id="btn-take-loan" onclick="takeLoan()">빌리기</button>
-        <label class="loan-section-label" for="loan-repay-input">상환 금액</label>
-        <input class="loan-input" id="loan-repay-input" type="number" min="1" step="1" placeholder="상환할 금액" inputmode="numeric">
-        <button class="loan-action secondary" id="btn-repay-loan" onclick="repayLoan()">상환하기</button>
-        <div id="loan-message" aria-live="polite"></div>
-      </div></div>
-    </section>
   </main>
 
   <!-- 이펙트 오버레이 -->
@@ -1486,6 +1270,14 @@
     <p>용인고를 성공적으로 졸업했습니다.</p>
     <p id="win-stats"></p>
     <button id="btn-restart" onclick="resetGame()">재입학하기</button>
+  </div>
+
+  <!-- 제한 시간 종료 -->
+  <div id="timeup-screen">
+    <h1>⏰ 시간 종료</h1>
+    <p>5분 안에 졸업하지 못했습니다.</p>
+    <p id="timeup-stats"></p>
+    <button id="btn-timeup-restart" onclick="resetGame()">다시 도전하기</button>
   </div>
 
   <!-- 시작 화면 -->
@@ -1564,53 +1356,14 @@
       { name: '용인고 졸업장', cost: 100000000, prob: 5, sell: 0, sellable: false },
     ];
 
-    const OFFICE = [
-      { rate: 100, gps: 0, cost: 0 },
-      { rate: 100, gps: 5, cost: 0 },
-      { rate: 92, gps: 30, cost: 500 },
-      { rate: 86, gps: 80, cost: 1200 },
-      { rate: 72, gps: 200, cost: 3600 },
-      { rate: 65, gps: 450, cost: 7000 },
-      { rate: 48, gps: 600, cost: 20000 },
-      { rate: 38, gps: 900, cost: 60000 },
-      { rate: 32, gps: 1200, cost: 100000 },
-      { rate: 20, gps: 2000, cost: 200000 },
-      { rate: 12, gps: 7000, cost: 350000 },
-      { rate: 7, gps: 7500, cost: 750000 },
-      { rate: 3, gps: 12000, cost: 1000000 },
-      { rate: 1, gps: 35000, cost: 2000000 },
-    ];
-
-    const FRAGMENT_REQ = {
-      7: { stage: 2, count: 1 },
-      8: { stage: 3, count: 1 },
-      9: { stage: 5, count: 1 },
-      10: { stage: 6, count: 1 },
-      11: { stage: 4, count: 2 },
-      12: { stage: 8, count: 1 },
-      13: { stage: 11, count: 1 },
-      14: { stage: 7, count: 2 },
-      15: { stage: 9, count: 2 },
-      16: { stage: 5, count: 3 },
-      17: { stage: 13, count: 1 },
-      18: { stage: 14, count: 2 },
-      19: { stage: 15, count: 2 },
-      20: { stage: 11, count: 3 },
-      21: { stage: 14, count: 3 },
-      22: { stage: 19, count: 1 },
-      23: { stage: 20, count: 1 },
-      24: { stage: 21, count: 1 },
-    };
     // ═══════════════════════════════════════════
     //  상태
     // ═══════════════════════════════════════════
     let gold = 100000;
     let stage = 0;
-    let officeLv = 0;
     let shields = 0;
     let vendLv = 1;
     let storage = [];
-    let fragments = {};
     let maxStage = 0;
     let luckActive = false;
     let luckInterval = null;
@@ -1620,14 +1373,11 @@
     let isDark = true;
     let examData = null;
     let selectedChoice = null;
-    let officeIncomeStarted = false;
-    let loanPrincipal = 0; // 현재 남은 원리금 합계
-    let loanOriginalAmount = 0;
-    let loanInterestInterval = null;
-    let loanInterestStartedAt = null;
-    let loanTimerDisplayInterval = null;
-    let graduationPending = false;
-    const LOAN_INTEREST_RATE = 0.01; // 30초당 1%, 복리
+    let gameStarted = false;
+    let gameEnded = false;
+    let gameTimeRemaining = 300000;
+    let gameTimerInterval = null;
+    let gameTimerDeadline = null;
 
     const stageImages = Object.fromEntries(
       STAGES.map((_, i) => [i, `images/${i}.png`])
@@ -1642,8 +1392,7 @@
       img.onerror = () => { img.style.display = 'none'; placeholder.style.display = ''; };
       img.onload = () => { img.style.display = 'block'; placeholder.style.display = 'none'; };
       updateUI();
-      updateLoanTimerUI();
-      if (!loanTimerDisplayInterval) loanTimerDisplayInterval = setInterval(updateLoanTimerUI, 100);
+      updateGameTimerUI();
     }
 
     function fmtG(n) {
@@ -1659,7 +1408,6 @@
       document.getElementById('max-stage-display').textContent = STAGES[maxStage].name;
       document.getElementById('shield-count').textContent = `(보유: ${shields}개)`;
       document.getElementById('btn-store').classList.toggle('btn-off', stage === 0);
-      updateLoanUI();
 
       const s = STAGES[stage];
       document.getElementById('student-name').textContent = s.name;
@@ -1673,49 +1421,20 @@
       const next = isLast ? null : STAGES[stage + 1];
       const effectProb = next ? Math.min(100, next.prob * (luckActive ? 2 : 1)) : 0;
       document.getElementById('btn-enhance').classList.toggle('btn-off', isLast);
-      const fragLabel = document.getElementById('enhance-frag-label');
       if (next) {
         document.getElementById('enhance-cost-label').textContent = `비용: ${fmtG(next.cost)}`;
         document.getElementById('prob-text').textContent = effectProb + '%';
         document.getElementById('prob-fill').style.width = effectProb + '%';
-        const nfr = FRAGMENT_REQ[stage + 1];
-        if (nfr) { fragLabel.style.display = ''; fragLabel.textContent = STAGES[nfr.stage].name + ' ×' + nfr.count; }
-        else fragLabel.style.display = 'none';
       } else {
         document.getElementById('enhance-cost-label').textContent = '최대 레벨';
         document.getElementById('prob-text').textContent = '완료';
         document.getElementById('prob-fill').style.width = '100%';
-        fragLabel.style.display = 'none';
       }
 
       // 판매
       const sellable = s.sellable && stage > 0;
       document.getElementById('btn-sell').classList.toggle('btn-off', !sellable);
       document.getElementById('sell-price-label').textContent = sellable ? `판매가: ${fmtG(s.sell)}` : '-';
-
-      // 분해
-      document.getElementById('btn-dissolve-cur').classList.toggle('btn-off', stage === 0);
-
-      // 교무실
-      const lv = officeLv;
-      const ol = OFFICE[lv];
-      document.getElementById('office-lv').textContent = `Lv.${lv} — ${lv === 0 ? '수입 없음' : ol.gps + 'G/s'}`;
-      const offMaxed = lv >= OFFICE.length - 1;
-      document.getElementById('btn-office').classList.toggle('btn-off', offMaxed);
-      if (!offMaxed) {
-        const nxt = OFFICE[lv + 1];
-        const offProb = Math.min(100, nxt.rate * (luckActive ? 2 : 1));
-        document.getElementById('office-info').textContent = `다음: Lv.${lv + 1} — ${nxt.gps}G/s`;
-        document.getElementById('office-prob-text').textContent = offProb + '%';
-        document.getElementById('office-prob-fill').style.width = offProb + '%';
-        document.getElementById('office-cost-label').textContent =
-          nxt.cost != null ? `비용: ${fmtG(nxt.cost)}` : '무료';
-      } else {
-        document.getElementById('office-info').textContent = '최대 레벨 도달';
-        document.getElementById('office-prob-text').textContent = '-';
-        document.getElementById('office-prob-fill').style.width = '100%';
-        document.getElementById('office-cost-label').textContent = '최대 레벨';
-      }
 
       // 에너지 드링크 배지
       const badge = document.getElementById('luck-badge');
@@ -1748,6 +1467,7 @@
     //  강화
     // ═══════════════════════════════════════════
     function doEnhance() {
+      if (!gameStarted || gameEnded) return;
       if (stage >= STAGES.length - 1) return;
       const next = STAGES[stage + 1];
       if (gold < next.cost) {
@@ -1755,14 +1475,6 @@
         showFx('골드 부족!', '#ff4a6e');
         return;
       }
-
-      const fr = FRAGMENT_REQ[stage + 1];
-      if (fr && (fragments[fr.stage] || 0) < fr.count) {
-        playError();
-        showFx('조각 부족!', '#b06aff');
-        return;
-      }
-      if (fr) fragments[fr.stage] -= fr.count;
 
       gold -= next.cost;
       const effectProb = Math.min(100, next.prob * (luckActive ? 2 : 1));
@@ -1772,17 +1484,12 @@
         stage++; if (stage > maxStage) maxStage = stage;
         playSuccess(); showFx('성공!', '#3ddc84'); spawnParticles('#3ddc84');
         if (stage === STAGES.length - 1) {
-          graduationPending = true;
-          setTimeout(() => checkGraduation(), 1200);
+          showWin();
         }
       } else {
         if (shields > 0) {
           shields--; showFx('방어!', '#ff9900');
         } else {
-          if (stage > 0) {
-            const gc = 1 + Math.floor(Math.random() * 2);
-            fragments[stage] = (fragments[stage] || 0) + gc;
-          }
           showFx('실패', '#ff4a6e');
           stage = 0;
         }
@@ -1792,6 +1499,7 @@
     }
 
     function doSell() {
+      if (!gameStarted || gameEnded) return;
       const s = STAGES[stage];
       if (!s.sellable || stage === 0) return;
       const earned = s.sell;
@@ -1803,162 +1511,6 @@
       updateUI();
     }
 
-    // ═══════════════════════════════════════════
-    //  행정실 학급비 대출
-    // ═══════════════════════════════════════════
-    function updateLoanUI() {
-      const hasDebt = loanPrincipal > 0;
-      document.getElementById('loan-original-display').textContent = fmtG(loanOriginalAmount);
-      document.getElementById('loan-total-display').textContent = fmtG(loanPrincipal);
-      document.getElementById('loan-rate-display').textContent = '이자율 1% / 30초';
-      updateLoanTimerUI();
-      document.getElementById('btn-take-loan').disabled = hasDebt;
-      document.getElementById('btn-repay-loan').disabled = !hasDebt || gold <= 0;
-      if (!hasDebt) document.getElementById('loan-message').textContent = '대출 없음';
-    }
-
-    function takeLoan() {
-      if (loanPrincipal > 0) {
-        showFx('기존 학급비를 모두 갚아야 합니다.', '#ff9900');
-        return;
-      }
-      const amount = Number(document.getElementById('loan-amount-input').value);
-      const allowedAmounts = [100000, 1000000, 10000000, 100000000, 1000000000];
-      if (!allowedAmounts.includes(amount)) {
-        playError();
-        showFx('대출 금액을 선택하세요.', '#ff4a6e');
-        return;
-      }
-      loanOriginalAmount = amount;
-      loanPrincipal = amount;
-      startLoanInterest();
-      gold += amount;
-      document.getElementById('loan-message').textContent = fmtG(amount) + ' 대출 완료';
-      playInteract();
-      updateUI();
-    }
-
-    function repayLoan() {
-      if (loanPrincipal <= 0) return;
-      const input = document.getElementById('loan-repay-input');
-      const amount = Number(input.value);
-      if (!Number.isSafeInteger(amount) || amount <= 0) {
-        playError();
-        showFx('상환 금액을 입력하세요.', '#ff4a6e');
-        return;
-      }
-      if (gold <= 0) {
-        playError();
-        showFx('상환할 골드가 없습니다.', '#ff4a6e');
-        return;
-      }
-      const paid = Math.min(amount, gold, loanPrincipal);
-      gold -= paid;
-      loanPrincipal -= paid;
-      if (loanPrincipal <= 0) {
-        loanPrincipal = 0;
-        loanOriginalAmount = 0;
-        if (loanInterestInterval) clearInterval(loanInterestInterval);
-        loanInterestInterval = null;
-        loanInterestStartedAt = null;
-        document.getElementById('loan-message').textContent = '학급비 전액 상환 완료';
-      } else {
-        document.getElementById('loan-message').textContent = fmtG(paid) + ' 상환 완료';
-      }
-      input.value = '';
-      playInteract();
-      updateUI();
-      checkGraduation();
-    }
-
-    function updateLoanTimerUI() {
-      const value = document.getElementById('loan-timer-value');
-      const fill = document.getElementById('loan-timer-fill');
-      if (!value || !fill) return;
-      if (loanPrincipal <= 0 || loanInterestStartedAt === null) {
-        value.textContent = '대출 후 시작';
-        fill.style.width = '0%';
-        return;
-      }
-      const elapsed = Math.max(0, Date.now() - loanInterestStartedAt);
-      const remaining = Math.max(0, 30000 - elapsed);
-      value.textContent = `${(remaining / 1000).toFixed(1)}초`;
-      fill.style.width = `${Math.min(100, elapsed / 30000 * 100)}%`;
-    }
-
-    function startLoanInterest() {
-      if (loanInterestInterval) clearInterval(loanInterestInterval);
-      loanInterestStartedAt = Date.now();
-      updateLoanTimerUI();
-      loanInterestInterval = setInterval(() => {
-        if (loanPrincipal > 0) {
-          loanPrincipal = Math.ceil(loanPrincipal * (1 + LOAN_INTEREST_RATE));
-          loanInterestStartedAt = Date.now();
-          updateLoanUI();
-          checkGraduation();
-        } else {
-          clearInterval(loanInterestInterval);
-          loanInterestInterval = null;
-          loanInterestStartedAt = null;
-          updateLoanTimerUI();
-        }
-      }, 30000);
-    }
-
-    function checkGraduation() {
-      if (!graduationPending || stage !== STAGES.length - 1) return;
-      if (loanPrincipal > 0) {
-        document.getElementById('loan-message').textContent = '상환 후 졸업할 수 있습니다.';
-        return;
-      }
-      showWin();
-    }
-
-    // ═══════════════════════════════════════════
-    //  교무실
-    // ═══════════════════════════════════════════
-    function upgradeOffice() {
-      if (officeLv >= OFFICE.length - 1) return;
-
-      const nextOffice = OFFICE[officeLv + 1];
-      if (!nextOffice) return;
-      const cost = nextOffice.cost;
-      if (cost != null && gold < cost) {
-        playError();
-        showFx('골드 부족!', '#ff4a6e');
-        return;
-      }
-
-      const baseProb = nextOffice.rate;
-      const effectProb = Math.min(100, baseProb * (luckActive ? 2 : 1));
-      if (cost != null) gold -= cost;
-
-      const roll = Math.random() * 100;
-      if (roll < effectProb) {
-        officeLv++;
-        playSuccess();
-        showFx('성공!', '#3ddc84');
-        spawnParticles('#3ddc84');
-      } else {
-
-        if (shields > 0) { shields--; showFx('방어!', '#ff9900'); }
-        else { showFx('실패!', '#ff4a6e'); }
-        playFail();
-        spawnParticles('#ff4a6e');
-      }
-      updateUI();
-    }
-
-    function startOfficeIncome() {
-      if (officeIncomeStarted) return;
-      officeIncomeStarted = true;
-      setInterval(() => {
-        if (officeLv > 0) {
-          gold += OFFICE[officeLv].gps;
-          document.getElementById('gold-display').textContent = fmtG(gold);
-        }
-      }, 1000);
-    }
 
     function syncVendButton(id, unlocked, handler, lockedLv, price) {
       const btn = document.getElementById(id);
@@ -1976,17 +1528,8 @@
     // ═══════════════════════════════════════════
     //  자판기
     // ═══════════════════════════════════════════
-    function buyFragment() {
-      if (gold < 1000) { playError(); showFx('골드 부족!', '#ff4a6e'); return; }
-      gold -= 1000; playInteract();
-      const si = 1 + Math.floor(Math.random() * 14);
-      fragments[si] = (fragments[si] || 0) + 1;
-      showFx(STAGES[si].name + ' 조각 획득!', '#b06aff');
-      spawnParticles('#b06aff');
-      updateUI();
-    }
-
     function buyShield() {
+      if (!gameStarted || gameEnded) return;
       if (gold < 10000) {
         playError();
         showFx('골드 부족!', '#ff4a6e');
@@ -1999,6 +1542,7 @@
     }
 
     function buyLuckPotion() {
+      if (!gameStarted || gameEnded) return;
       if (luckActive) { showFx('🍺 ' + luckRemaining + '초 남음', '#b06aff'); return; }
       if (gold < 120000) {
         playError();
@@ -2081,6 +1625,7 @@
     ];
 
     function openExam() {
+      if (!gameStarted || gameEnded) return;
       if (gold < 1000) {
         playError();
         showFx('골드 부족!', '#ff4a6e');
@@ -2111,6 +1656,7 @@
     }
 
     function submitExam() {
+      if (!gameStarted || gameEnded) return;
       if (selectedChoice === null) {
         document.getElementById('exam-result').textContent = '답을 선택해주세요.';
         document.getElementById('exam-result').style.color = 'var(--text)';
@@ -2208,15 +1754,60 @@
     }
 
     // ═══════════════════════════════════════════
+    //  5분 제한 시간
+    // ═══════════════════════════════════════════
+    function updateGameTimerUI() {
+      const value = document.getElementById('game-timer-value');
+      const fill = document.getElementById('game-timer-fill');
+      if (!value || !fill) return;
+      const seconds = Math.ceil(gameTimeRemaining / 1000);
+      const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secondsText = String(seconds % 60).padStart(2, '0');
+      value.textContent = `${minutesText}:${secondsText}`;
+      fill.style.width = `${Math.max(0, gameTimeRemaining / 300000 * 100)}%`;
+      if (gameTimeRemaining <= 60000) value.style.color = 'var(--red)';
+      else value.style.color = 'var(--gold)';
+    }
+
+    function startGameTimer() {
+      if (gameTimerInterval) clearInterval(gameTimerInterval);
+      gameStarted = true;
+      gameEnded = false;
+      gameTimerDeadline = Date.now() + gameTimeRemaining;
+      updateGameTimerUI();
+      gameTimerInterval = setInterval(() => {
+        if (gameEnded) return;
+        gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
+        updateGameTimerUI();
+        if (gameTimeRemaining <= 0) showTimeUp();
+      }, 100);
+    }
+
+    function showTimeUp() {
+      if (gameEnded) return;
+      gameEnded = true;
+      if (gameTimerInterval) clearInterval(gameTimerInterval);
+      if (luckInterval) clearInterval(luckInterval);
+      gameTimerInterval = null;
+      luckInterval = null;
+      document.getElementById('exam-modal').classList.remove('open');
+      document.getElementById('timeup-stats').textContent = `최대 도달 단계: ${STAGES[maxStage].name} · 보유 골드: ${fmtG(gold)}`;
+      document.getElementById('timeup-screen').classList.add('open');
+      document.body.classList.add('game-ended');
+      playError();
+    }
+
+    // ═══════════════════════════════════════════
     //  게임 클리어
     // ═══════════════════════════════════════════
     function showWin() {
-      if (loanPrincipal > 0) {
-        graduationPending = true;
-        document.getElementById('loan-message').textContent = '상환 후 졸업할 수 있습니다.';
-        return;
-      }
-      graduationPending = false;
+      if (gameEnded) return;
+      gameEnded = true;
+      if (gameTimerInterval) clearInterval(gameTimerInterval);
+      if (luckInterval) clearInterval(luckInterval);
+      gameTimerInterval = null;
+      luckInterval = null;
+      document.body.classList.add('game-ended');
       document.getElementById('win-stats').textContent =
         `잔여 골드: ${fmtG(gold)}`;
       document.getElementById('win-screen').classList.add('open');
@@ -2228,6 +1819,7 @@
 
     const VEND_REQ = { 2: 3, 3: 9 }; // 다음 Lv 업그레이드 최소 maxStage
     function upgradeVend() {
+      if (!gameStarted || gameEnded) return;
       if (vendLv >= 3) return;
       const req = VEND_REQ[vendLv + 1];
       if (maxStage < req) {
@@ -2241,18 +1833,8 @@
       updateUI();
     }
     function vendLocked(lv) { showFx('Lv.' + lv + ' 필요', '#ff9900'); }
-    function dissolveCurrentStudent() {
-      if (stage === 0) return;
-      const cnt = 3 + Math.floor(Math.random() * 4); // 3~6
-      const si = stage;
-      stage = 0;
-      fragments[si] = (fragments[si] || 0) + cnt;
-      playInteract();
-      showFx(STAGES[si].name + ' x' + cnt, '#b06aff');
-      spawnParticles('#b06aff');
-      updateUI();
-    }
     function storeStudent() {
+      if (!gameStarted || gameEnded) return;
       if (stage === 0) return;
       storage.push({ stage });
       showFx('보관', '#4a9eff');
@@ -2262,6 +1844,7 @@
       updateUI();
     }
     function retrieveStudent(idx) {
+      if (!gameStarted || gameEnded) return;
       const item = storage.splice(idx, 1)[0];
       if (stage > 0) storage.push({ stage });
       stage = item.stage;
@@ -2270,54 +1853,29 @@
       playInteract();
       updateUI();
     }
-    function switchInventoryTab(tab) {
-      document.getElementById('pane-students').classList.toggle('active', tab === 'students');
-      document.getElementById('pane-frags').classList.toggle('active', tab === 'frags');
-      document.getElementById('tab-students').classList.toggle('active', tab === 'students');
-      document.getElementById('tab-frags').classList.toggle('active', tab === 'frags');
-    }
-
     function updateInventoryUI() {
       const studentListEl = document.getElementById('stored-student-list');
-      const fragmentListEl = document.getElementById('fragment-list');
-
-      if (studentListEl) {
-        studentListEl.innerHTML = storage.length === 0
-          ? '<p class="inventory-empty">보관된 학생이 없습니다</p>'
-          : storage.map((item, idx) => `<div class="inventory-card">
-              <div class="inventory-icon">🧑‍🎓</div>
-              <div class="inventory-body">
-                <div class="inventory-title">${STAGES[item.stage].name}</div>
-                <div class="inventory-meta">${item.stage}단계</div>
-              </div>
-              <button class="btn-retrieve" onclick="retrieveStudent(${idx})">꺼내기</button>
-            </div>`).join('');
-      }
-
-      if (fragmentListEl) {
-        const entries = Object.entries(fragments).filter(([, v]) => v > 0).sort(([a], [b]) => +a - +b);
-        fragmentListEl.innerHTML = entries.length === 0
-          ? '<p class="inventory-empty">보유 조각이 없습니다</p>'
-          : entries.map(([stageIdx, count]) => {
-            const stageInfo = STAGES[+stageIdx];
-            return `<div class="inventory-card">
-              <div class="inventory-icon">🧩</div>
-              <div class="inventory-body">
-                <div class="inventory-title">${stageInfo.name} 조각</div>
-                <div class="inventory-meta">${stageIdx}단계</div>
-              </div>
-              <div class="inventory-badge">×${count}</div>
-            </div>`;
-          }).join('');
-      }
+      if (!studentListEl) return;
+      studentListEl.innerHTML = storage.length === 0
+        ? '<p class="inventory-empty">보관된 학생이 없습니다</p>'
+        : storage.map((item, idx) => `<div class="inventory-card">
+            <div class="inventory-icon">🧑‍🎓</div>
+            <div class="inventory-body">
+              <div class="inventory-title">${STAGES[item.stage].name}</div>
+              <div class="inventory-meta">${item.stage}단계</div>
+            </div>
+            <button class="btn-retrieve" onclick="retrieveStudent(${idx})">꺼내기</button>
+          </div>`).join('');
     }
     function startGame() {
-      const s = document.getElementById('start-screen');
-      s.classList.add('hidden');
-      setTimeout(() => s.remove(), 400);
+      const startScreen = document.getElementById('start-screen');
+      if (startScreen) {
+        startScreen.classList.add('hidden');
+        setTimeout(() => startScreen.remove(), 400);
+      }
+      document.body.classList.remove('game-ended');
       startBGM();
-      startOfficeIncome();
-      startLoanInterest();
+      startGameTimer();
     }
     function toggleSettings(e) {
       playClick();
@@ -2368,26 +1926,21 @@
     function resetGame() {
       gold = 100000;
       stage = 0;
-      officeLv = 0;
       shields = 0;
       vendLv = 1;
       storage = [];
-      fragments = {};
       maxStage = 0;
-      loanPrincipal = 0;
-      loanOriginalAmount = 0;
-      graduationPending = false;
-      if (loanInterestInterval) clearInterval(loanInterestInterval);
-      loanInterestInterval = null;
-      loanInterestStartedAt = null;
-      updateLoanTimerUI();
-      document.getElementById('loan-amount-input').value = '100000';
-      document.getElementById('loan-repay-input').value = '';
       luckActive = false;
       luckRemaining = 0;
       if (luckInterval) clearInterval(luckInterval);
       luckInterval = null;
+      gameTimeRemaining = 300000;
+      gameEnded = false;
+      document.body.classList.remove('game-ended');
       document.getElementById('win-screen').classList.remove('open');
+      document.getElementById('timeup-screen').classList.remove('open');
+      if (gameStarted) startGameTimer();
+      else updateGameTimerUI();
       updateUI();
     }
 
