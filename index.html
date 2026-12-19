@@ -4,15 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>용인고 학교생활</title>
+  <title>학생 강화하기(성산제용)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap');
 
-    /* ═══════════════════════════════════════════
-       색상은 이 두 블록에서만 정의합니다.
-       중립색(흰/회/검)이 기본, 특징색은 accent / accent2 두 가지뿐입니다.
-       다크: 파랑 + 노랑 / 화이트: 빨강 + 노랑
-       ═══════════════════════════════════════════ */
     :root {
       --bg: #0e0e10;
       --panel: #18181b;
@@ -21,13 +16,13 @@
       --text: #ececf0;
       --text2: #a0a0aa;
 
-      --accent: #4a8dff;      /* 특징색 1 (주요 행동) */
+      --accent: #4a8dff;
       --on-accent: #ffffff;
-      --accent2: #e8b923;     /* 특징색 2 (강조·진행) */
+      --accent2: #e8b923;
       --on-accent2: #111111;
 
-      --green: #3ddc84;       /* 상태색: 성공 */
-      --red: #ff5a6e;         /* 상태색: 실패·경고 */
+      --green: #3ddc84;
+      --red: #ff5a6e;
 
       --overlay: rgba(0, 0, 0, .75);
       --win-bg: rgba(14, 14, 16, .94);
@@ -92,11 +87,17 @@
     .stat-val { font-weight: 500; font-size: 1.05rem; color: var(--text); max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 
     .game-timer-top { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; font-size: .8rem; color: var(--text2); }
+    .game-timer-labels { display: flex; align-items: center; gap: 8px; min-width: 0; }
     #game-timer-value { color: var(--text); font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
     .game-timer-track { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--panel2); }
     .game-timer-fill { width: 100%; height: 100%; border-radius: inherit; background: var(--accent2); transition: width .05s linear; }
-
-    #luck-badge { position: absolute; top: 8px; right: 12px; background: var(--accent2); color: var(--on-accent2); border-radius: 8px; padding: 4px 12px; font-size: .8rem; font-weight: 500; display: none; white-space: nowrap; }
+    .game-timer-fill.luck-active { background: var(--green); }
+    .luck-timer-label { display: none; color: var(--green); font-size: .72rem; font-weight: 600; white-space: nowrap; }
+    .luck-timer-label.active { display: inline; }
+    .shield-inventory { display: none; margin-left: auto; padding: 5px 10px; border-radius: 8px; background: var(--panel2); color: var(--text2); font-size: .8rem; white-space: nowrap; }
+    .shield-inventory.active { display: inline-flex; }
+    .student-card-title { position: relative; }
+    .student-card-title .shield-inventory { position: absolute; top: calc(50% - 8px); right: 0; margin-left: 0; transform: translateY(-50%); }
 
     #main { display: grid; grid-template-columns: 1fr 320px; gap: 16px; padding: 16px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
 
@@ -143,7 +144,7 @@
     .vend-name { font-size: .87rem; font-weight: 500; }
     .vend-desc { font-size: .72rem; color: var(--text2); }
     .vend-price-wrap { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: .82rem; color: var(--text2); }
-    .vend-lv-badge { font-size: .8rem; font-weight: 600; color: var(--text); margin-top: 4px; }
+    .vend-lv-badge { font-size: .8rem; font-weight: 600; color: var(--text); }
     .vend-req-badge { font-size: .7rem; color: var(--red); margin-left: 6px; font-weight: 500; }
 
     .btn-vend-upgrade { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: .75rem; font-weight: 500; cursor: pointer; transition: border-color .08s, background .08s; margin-left: auto; padding: 3px 14px; }
@@ -295,7 +296,6 @@
 
   <header id="app-header">
     <div class="card status-card">
-      <span id="luck-badge">확률 x2 (30초)</span>
       <div class="status-grid">
         <div class="stat-block">
           <span class="stat-label">보유 골드</span>
@@ -307,7 +307,10 @@
         </div>
       </div>
       <div class="game-timer-top" aria-live="off">
-        <span>남은 시간</span>
+        <div class="game-timer-labels">
+          <span id="game-timer-label">남은 시간</span>
+          <span class="luck-timer-label" id="luck-timer-label"></span>
+        </div>
         <span id="game-timer-value">03:00</span>
         <div class="game-timer-track"><div class="game-timer-fill" id="game-timer-fill"></div></div>
       </div>
@@ -324,7 +327,7 @@
       <div class="scene-heading"><h2 id="student-scene-title">🎓 학생 강화</h2><p>학생을 강화하세요!</p></div>
       <div class="scene-content student-layout">
         <div class="card">
-          <div class="card-title">현재 학생</div>
+          <div class="card-title student-card-title">현재 학생 <span class="shield-inventory" id="shield-inventory"></span></div>
           <div id="student-display">
             <button class="btn btn-store btn-off" id="btn-store" onclick="storeStudent()">보관</button>
             <div id="student-image-box"><img id="student-img" alt="학생 이미지"><div class="img-placeholder" id="img-placeholder-text">이미지가 존재하지 않음</div></div>
@@ -356,7 +359,7 @@
         <div class="vend-row">
           <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
           <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">1,000G</span></span></button>
-          <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">30초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span></button>
+          <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">15초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span></button>
         </div>
       </div></div>
     </section>
@@ -452,29 +455,29 @@
     const C = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
     const STAGES = [
       { name: '잼민이', cost: 0, prob: 100, sell: 0, sellable: false },
-      { name: '어린이', cost: 5, prob: 100, sell: 10, sellable: true },
-      { name: '유치원생', cost: 10, prob: 98, sell: 25, sellable: true },
-      { name: '학생', cost: 20, prob: 96, sell: 50, sellable: true },
-      { name: '우등생', cost: 30, prob: 92, sell: 140, sellable: true },
-      { name: '공부하는 학생', cost: 35, prob: 88, sell: 280, sellable: true },
-      { name: '공부하는 우등생', cost: 50, prob: 82, sell: 700, sellable: true },
-      { name: '선생을 꿈꾸는 학생', cost: 100, prob: 78, sell: 1050, sellable: true },
-      { name: '수능을 보는 학생', cost: 300, prob: 64, sell: 2500, sellable: true },
-      { name: '대학생', cost: 800, prob: 55, sell: 6000, sellable: true },
-      { name: '대학원생', cost: 1500, prob: 45, sell: 12500, sellable: true },
-      { name: '선생', cost: 3000, prob: 35, sell: 33000, sellable: true },
-      { name: '교감', cost: 7000, prob: 30, sell: 95000, sellable: true },
-      { name: '교장', cost: 8000, prob: 25, sell: 125000, sellable: true },
-      { name: '강사', cost: 9000, prob: 24, sell: 200000, sellable: true },
-      { name: '교수', cost: 10000, prob: 22, sell: 320000, sellable: true },
-      { name: '교육부장관', cost: 20000, prob: 21, sell: 620000, sellable: true },
-      { name: '교권 보호국', cost: 50000, prob: 20, sell: 2500000, sellable: true },
-      { name: '대통령', cost: 90000, prob: 18, sell: 10000000, sellable: true },
+      { name: '어린이', cost: 5, prob: 100, sell: 5, sellable: true },
+      { name: '유치원생', cost: 10, prob: 98, sell: 15, sellable: true },
+      { name: '학생', cost: 20, prob: 96, sell: 40, sellable: true },
+      { name: '우등생', cost: 30, prob: 92, sell: 100, sellable: true },
+      { name: '공부하는 학생', cost: 35, prob: 88, sell: 300, sellable: true },
+      { name: '공부하는 우등생', cost: 50, prob: 83, sell: 1000, sellable: true },
+      { name: '선생을 꿈꾸는 학생', cost: 100, prob: 78, sell: 3500, sellable: true },
+      { name: '수능을 보는 학생', cost: 300, prob: 65, sell: 6000, sellable: true },
+      { name: '대학생', cost: 800, prob: 56, sell: 13000, sellable: true },
+      { name: '대학원생', cost: 1500, prob: 42, sell: 42500, sellable: true },
+      { name: '선생', cost: 3000, prob: 35, sell: 80000, sellable: true },
+      { name: '교감', cost: 7000, prob: 30, sell: 100000, sellable: true },
+      { name: '교장', cost: 8000, prob: 25, sell: 285000, sellable: true },
+      { name: '강사', cost: 9000, prob: 24, sell: 400000, sellable: true },
+      { name: '교수', cost: 10000, prob: 22, sell: 550000, sellable: true },
+      { name: '교육부장관', cost: 20000, prob: 21, sell: 1250000, sellable: true },
+      { name: '교권 보호국', cost: 50000, prob: 20, sell: 4500000, sellable: true },
+      { name: '대통령', cost: 90000, prob: 18, sell: 20000000, sellable: true },
       { name: '신', cost: 100000, prob: 16, sell: 75000000, sellable: true },
-      { name: '멋진 학생', cost: 750000, prob: 14, sell: 1000000000, sellable: true },
-      { name: '강력한 학생', cost: 6000000, prob: 12, sell: 150000000000, sellable: true },
-      { name: '위대한 학생', cost: 15000000, prob: 10, sell: 450000000000, sellable: true },
-      { name: '역사에 남을 학생', cost: 40000000, prob: 8, sell: 1000000000000, sellable: true },
+      { name: '멋진 학생', cost: 750000, prob: 14, sell: 2000000000, sellable: true },
+      { name: '강력한 학생', cost: 6000000, prob: 12, sell: 250000000000, sellable: true },
+      { name: '위대한 학생', cost: 15000000, prob: 10, sell: 600000000000, sellable: true },
+      { name: '역사에 남을 학생', cost: 40000000, prob: 8, sell: 3000000000000, sellable: true },
       { name: '용인고 졸업장', cost: 100000000, prob: 4, sell: 0, sellable: false },
     ];
 
@@ -499,6 +502,7 @@
     let gameStarted = false;
     let gameEnded = false;
     const GAME_TIME_LIMIT = 180000;
+    const LUCK_DURATION = 15;
     let gameTimeRemaining = GAME_TIME_LIMIT;
     let gameTimerInterval = null;
     let gameTimerDeadline = null;
@@ -535,6 +539,9 @@
       document.getElementById('gold-display').textContent = fmtG(gold);
       document.getElementById('max-stage-display').textContent = STAGES[maxStage].name;
       document.getElementById('shield-count').textContent = `(보유: ${shields}개)`;
+      const shieldInventory = document.getElementById('shield-inventory');
+      shieldInventory.textContent = `🧻 휴지 보유: ${shields}개`;
+      shieldInventory.classList.toggle('active', shields > 0);
       document.getElementById('btn-store').classList.toggle('btn-off', stage === 0);
 
       const s = STAGES[stage];
@@ -564,10 +571,8 @@
       document.getElementById('btn-sell').classList.toggle('btn-off', !sellable);
       document.getElementById('sell-price-label').textContent = sellable ? `판매가: ${fmtG(getSellPrice(stage))}` : '-';
 
-      // 에너지 드링크 배지
-      const badge = document.getElementById('luck-badge');
-      badge.style.display = luckActive ? 'inline-block' : 'none';
-      if (luckActive) badge.textContent = '🍀 확률 x2 (' + luckRemaining + '초)';
+      updateGameTimerUI();
+      updateLuckTimerUI();
 
       // 자판기 레벨
       document.getElementById('vend-lv-text').textContent = ' Lv.' + vendLv;
@@ -580,7 +585,7 @@
         const req = VEND_REQ[vendLv + 1];
         uvBtn.innerHTML = '조건: ' + STAGES[req].name + ' 도달 <span class="vend-req-badge">미충족</span>';
       } else {
-        uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 1000 : 2000) + '</span>';
+        uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 1000 : 5000) + '</span>';
       }
 
       syncVendButton('vend-btn-shield', vendLv >= 2, buyShield, 2, '1,000G');
@@ -680,21 +685,21 @@
       }
       gold -= 15000;
       luckActive = true;
-      luckRemaining = 30;
+      luckRemaining = LUCK_DURATION;
       playLuckStart();
       showFx('확률 x2!', C('accent2'));
       updateUI();
       if (luckInterval) clearInterval(luckInterval);
       luckInterval = setInterval(() => {
         luckRemaining--;
-        const b = document.getElementById('luck-badge');
-        if (b) b.textContent = '🍀 확률 x2 (' + luckRemaining + '초)';
         if (luckRemaining <= 0) {
           clearInterval(luckInterval);
           luckActive = false;
           playLuckEnd();
           showFx('확률 x2 종료', C('text2'));
           updateUI();
+        } else {
+          updateLuckTimerUI();
         }
       }, 1000);
     }
@@ -889,18 +894,34 @@
       }
     }
 
-    // 제한 시간은 3분입니다. 너무 짧은거 같은데
+    // ═══════════════════════════════════════════
+    //  3분 제한 시간
+    // ═══════════════════════════════════════════
     function updateGameTimerUI() {
+      const label = document.getElementById('game-timer-label');
       const value = document.getElementById('game-timer-value');
       const fill = document.getElementById('game-timer-fill');
-      if (!value || !fill) return;
+      if (!label || !value || !fill) return;
       const seconds = Math.ceil(gameTimeRemaining / 1000);
       const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
       const secondsText = String(seconds % 60).padStart(2, '0');
+      label.textContent = '남은 시간';
       value.textContent = `${minutesText}:${secondsText}`;
       fill.style.width = `${Math.max(0, gameTimeRemaining / GAME_TIME_LIMIT * 100)}%`;
+      fill.classList.toggle('luck-active', luckActive);
       if (gameTimeRemaining <= 60000) value.style.color = 'var(--red)';
       else value.style.color = 'var(--text)';
+    }
+
+    function updateLuckTimerUI() {
+      const label = document.getElementById('luck-timer-label');
+      if (!label) return;
+      label.classList.toggle('active', luckActive);
+      if (!luckActive) return;
+
+      const minutesText = String(Math.floor(luckRemaining / 60)).padStart(2, '0');
+      const secondsText = String(luckRemaining % 60).padStart(2, '0');
+      label.textContent = `🍀 확률 강화 ${minutesText}:${secondsText}`;
     }
 
     function startGameTimer() {
@@ -953,7 +974,7 @@
       setTimeout(() => { spawnParticles(C('accent')); spawnParticles(C('accent2')); }, 300);
     }
 
-    const VEND_REQ = { 2: 3, 3: 9 }; // 다음 Lv 업그레이드 최소 maxStage
+    const VEND_REQ = { 2: 5, 3: 11 }; // 다음 Lv 업그레이드 최소 maxStage
     function upgradeVend() {
       if (!gameStarted || gameEnded) return;
       if (vendLv >= 3) return;
@@ -962,7 +983,7 @@
         showFx(STAGES[req].name + ' 도달 필요', C('accent2'));
         return;
       }
-      const cost = vendLv === 1 ? 1000 : 2000;
+      const cost = vendLv === 1 ? 1000 : 5000;
       if (gold < cost) { playError(); showFx('골드 부족!', C('red')); return; }
       gold -= cost; vendLv++;
       playBigSuccess(); showFx('자판기 Lv.' + vendLv + '!', C('accent2')); spawnParticles(C('accent2'));
@@ -1081,7 +1102,9 @@
       else updateGameTimerUI();
       updateUI();
     }
-    
+
+
+    // 메뉴바 기반 장면 전환: 각 기능은 모달이 아닌 메인 화면의 독립 장면입니다.
     function switchScene(sceneId) {
       const target = document.getElementById(sceneId);
       if (!target || !target.classList.contains('scene')) return;
@@ -1095,7 +1118,7 @@
     //  시작
     // ═══════════════════════════════════════════
     init();
-    
+
   </script>
 </body>
 
