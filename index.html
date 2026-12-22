@@ -6,7 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>학생 강화하기(성산제용)</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap');
+    @font-face {
+      font-family: 'S-Core Dream';
+      src: url('https://cdn.jsdelivr.net/npm/@noonnu/s-coredream-4regular@0.0.1/S-CoreDream-4Regular.woff') format('woff');
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'S-Core Dream';
+      src: url('https://cdn.jsdelivr.net/npm/@noonnu/s-coredream-6bold@0.0.1/S-CoreDream-6Bold.woff') format('woff');
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'S-Core Dream';
+      src: url('https://cdn.jsdelivr.net/npm/@noonnu/s-coredream-8heavy@0.0.1/S-CoreDream-8Heavy.woff') format('woff');
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+    }
 
     :root {
       --bg: #0e0e10;
@@ -55,11 +77,18 @@
       --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scrollbar-gutter: stable; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
 
     body {
-      font-family: 'Noto Sans KR', sans-serif;
+      font-family: 'S-Core Dream', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -67,7 +96,8 @@
     }
 
     h1 {
-      font-family: 'Black Han Sans', sans-serif;
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
       text-align: center;
       font-size: 2.4rem;
       padding: 18px 0 10px;
@@ -78,216 +108,1256 @@
     }
 
     /* ── 상단 상태 ── */
-    #app-header { max-width: 1100px; margin: 0 auto; padding: 16px 16px 0; position: relative; z-index: 1; }
-    .status-card { position: relative; }
-    .status-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-    .stat-block { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; min-width: 0; padding: 0 12px; }
-    .stat-block + .stat-block { border-left: 1px solid var(--border); }
-    .stat-label { font-size: .70rem; color: var(--text2); }
-    .stat-val { font-weight: 500; font-size: 1.05rem; color: var(--text); max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+    #app-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+      position: relative;
+      z-index: 1;
+    }
 
-    .game-timer-top { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; font-size: .8rem; color: var(--text2); }
-    .game-timer-labels { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    #game-timer-value { color: var(--text); font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums; }
-    .game-timer-track { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--panel2); }
-    .game-timer-fill { width: 100%; height: 100%; border-radius: inherit; background: var(--accent2); transition: width .05s linear; }
-    .game-timer-fill.luck-active { background: var(--green); }
-    .luck-timer-label { display: none; color: var(--green); font-size: .72rem; font-weight: 600; white-space: nowrap; }
-    .luck-timer-label.active { display: inline; }
-    .shield-inventory { display: none; margin-left: auto; padding: 5px 10px; border-radius: 8px; background: var(--panel2); color: var(--text2); font-size: .8rem; white-space: nowrap; }
-    .shield-inventory.active { display: inline-flex; }
-    .student-card-title { position: relative; }
-    .student-card-title .shield-inventory { position: absolute; top: calc(50% - 8px); right: 0; margin-left: 0; transform: translateY(-50%); }
+    .status-card {
+      position: relative;
+    }
 
-    #main { display: grid; grid-template-columns: 1fr 320px; gap: 16px; padding: 16px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
 
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 1px 6px var(--shadow); }
-    .card-title { font-family: 'Black Han Sans', sans-serif; font-size: 1.1rem; color: var(--text); margin-bottom: 14px; border-bottom: 2px solid var(--accent2); padding-bottom: 12px; display: flex; align-items: center; gap: 4px; width: 100%; }
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      text-align: center;
+      min-width: 0;
+      padding: 0 12px;
+    }
+
+    .stat-block+.stat-block {
+      border-left: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: .70rem;
+      color: var(--text2);
+    }
+
+    .stat-val {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 100%;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .game-timer-top {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      font-size: .8rem;
+      color: var(--text2);
+    }
+
+    .game-timer-labels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    #game-timer-value {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .game-timer-track {
+      grid-column: 1 / -1;
+      height: 6px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--panel2);
+    }
+
+    .game-timer-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent2);
+      transition: width .05s linear;
+    }
+
+    .game-timer-fill.luck-active {
+      background: var(--green);
+    }
+
+    .luck-timer-label {
+      display: none;
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .luck-timer-label.active {
+      display: inline;
+    }
+
+    .shield-inventory {
+      display: none;
+      margin-left: auto;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--panel2);
+      color: var(--text2);
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+
+    .shield-inventory.active {
+      display: inline-flex;
+    }
+
+    .student-card-title {
+      position: relative;
+    }
+
+    .student-card-title .shield-inventory {
+      position: absolute;
+      top: calc(50% - 8px);
+      right: 0;
+      margin-left: 0;
+      transform: translateY(-50%);
+    }
+
+    #main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 6px var(--shadow);
+    }
+
+    .card-title {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--accent2);
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
 
     /* ── 현재 학생 ── */
-    #student-display { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; }
-    #student-image-box { width: 160px; height: 160px; border: 3px solid var(--border); border-radius: 12px; background: var(--panel2); display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--text2); text-align: center; overflow: hidden; position: relative; }
-    #student-image-box img { width: 100%; height: 100%; object-fit: cover; display: none; border-radius: 10px; }
-    .img-placeholder { pointer-events: none; padding: 10px; line-height: 1.5; }
-    #student-name { font-family: 'Black Han Sans', sans-serif; font-size: 1.6rem; color: var(--text); }
-    #student-grade { font-size: .85rem; color: var(--text2); }
+    #student-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px;
+    }
 
-    .prob-bar-wrap { width: 100%; }
-    .prob-bar-label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--text2); margin-bottom: 4px; }
-    .prob-bar { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
-    .prob-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width .25s; }
+    #student-image-box {
+      width: 160px;
+      height: 160px;
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      color: var(--text2);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
 
-    .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-    .action-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .action-price { min-height: 1.2em; color: var(--text2); font-size: .8rem; font-weight: 500; text-align: center; }
-    .action-group .btn { flex: none; width: 100%; height: 58px; }
+    #student-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      border-radius: 10px;
+    }
 
-    .btn { flex: 1; height: 75px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; border: none; border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; font-size: .95rem; cursor: pointer; transition: filter .08s, transform .06s; position: relative; overflow: hidden; }
-    .btn:active { transform: scale(.97); }
-    .btn:hover { filter: brightness(1.12); }
-    .btn-enhance { background: var(--accent); color: var(--on-accent); }
-    .btn-sell { background: var(--accent2); color: var(--on-accent2); }
-    .btn.btn-off { background: var(--panel2); color: var(--text2); cursor: default; border: 1px solid var(--border); filter: none; pointer-events: none; }
+    .img-placeholder {
+      pointer-events: none;
+      padding: 10px;
+      line-height: 1.5;
+    }
 
-    .btn-store { grid-column: 2; justify-self: end; flex: none; min-width: 76px; height: 36px; padding: 0 12px; background: var(--panel2); color: var(--text); border: 1px solid var(--border); font-size: .8rem; }
-    .btn-store:hover { background: var(--hover); filter: none; }
+    #student-name {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--text);
+    }
+
+    #student-grade {
+      font-size: .85rem;
+      color: var(--text2);
+    }
+
+    .prob-bar-wrap {
+      width: 100%;
+    }
+
+    .prob-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--text2);
+      margin-bottom: 4px;
+    }
+
+    .prob-bar {
+      height: 8px;
+      background: var(--panel2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width .25s;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .action-price {
+      min-height: 1.2em;
+      color: var(--text2);
+      font-size: .8rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .action-group .btn {
+      flex: none;
+      width: 100%;
+      height: 58px;
+    }
+
+    .btn {
+      flex: 1;
+      height: 75px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 10px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 500;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: filter .08s, transform .06s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(.97);
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-enhance {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-sell {
+      background: var(--accent2);
+      color: var(--on-accent2);
+    }
+
+    .btn.btn-off {
+      background: var(--panel2);
+      color: var(--text2);
+      cursor: default;
+      border: 1px solid var(--border);
+      filter: none;
+      pointer-events: none;
+    }
+
+    .btn-store {
+      grid-column: 2;
+      justify-self: end;
+      flex: none;
+      min-width: 76px;
+      height: 36px;
+      padding: 0 12px;
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: .8rem;
+    }
+
+    .btn-store:hover {
+      background: var(--hover);
+      filter: none;
+    }
 
     /* ── 자판기 ── */
-    .vend-row { display: flex; flex-direction: column; gap: 8px; }
-    .btn-vend { width: 100%; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: .85rem; cursor: pointer; text-align: left; transition: border-color .08s, background .08s; display: flex; justify-content: space-between; align-items: center; }
-    .btn-vend:hover { border-color: var(--accent); background: var(--hover); }
-    .btn-vend.locked { opacity: .45; cursor: default; border-style: dashed; }
-    .btn-vend.locked:hover { border-color: var(--border); background: var(--panel2); }
-    .vend-price { color: var(--text); font-weight: 500; }
-    #shield-count { font-size: .75rem; color: var(--text2); }
-    .vend-info { display: flex; flex-direction: column; gap: 2px; }
-    .vend-name { font-size: .87rem; font-weight: 500; }
-    .vend-desc { font-size: .72rem; color: var(--text2); }
-    .vend-price-wrap { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: .82rem; color: var(--text2); }
-    .vend-lv-badge { font-size: .8rem; font-weight: 600; color: var(--text); }
-    .vend-req-badge { font-size: .7rem; color: var(--red); margin-left: 6px; font-weight: 500; }
+    .vend-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-    .btn-vend-upgrade { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: .75rem; font-weight: 500; cursor: pointer; transition: border-color .08s, background .08s; margin-left: auto; padding: 3px 14px; }
-    .btn-vend-upgrade:hover { border-color: var(--accent); background: var(--hover); }
-    .btn-vend-upgrade.btn-off { color: var(--text2); cursor: default; filter: none; pointer-events: none; }
+    .btn-vend {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: .85rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .08s, background .08s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-vend:hover {
+      border-color: var(--accent);
+      background: var(--hover);
+    }
+
+    .btn-vend.locked {
+      opacity: .45;
+      cursor: default;
+      border-style: dashed;
+    }
+
+    .btn-vend.locked:hover {
+      border-color: var(--border);
+      background: var(--panel2);
+    }
+
+    .vend-price {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    #shield-count {
+      font-size: .75rem;
+      color: var(--text2);
+    }
+
+    .vend-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vend-name {
+      font-size: .87rem;
+      font-weight: 500;
+    }
+
+    .vend-desc {
+      font-size: .72rem;
+      color: var(--text2);
+    }
+
+    .vend-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-size: .82rem;
+      color: var(--text2);
+    }
+
+    .vend-lv-badge {
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vend-req-badge {
+      font-size: .7rem;
+      color: var(--red);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .btn-vend-upgrade {
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: .75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color .08s, background .08s;
+      margin-left: auto;
+      padding: 3px 14px;
+    }
+
+    .btn-vend-upgrade:hover {
+      border-color: var(--accent);
+      background: var(--hover);
+    }
+
+    .btn-vend-upgrade.btn-off {
+      color: var(--text2);
+      cursor: default;
+      filter: none;
+      pointer-events: none;
+    }
 
     /* ── 보관함 ── */
-    .storage-pane { display: none; }
-    .storage-pane.active { display: block; }
-    .inventory-empty { font-size: .8rem; color: var(--text2); padding: 4px 0; }
-    .inventory-list { display: flex; flex-direction: column; gap: 8px; }
-    .inventory-card { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel2); flex-shrink: 0; }
-    .inventory-icon { width: 42px; height: 42px; object-fit: cover; border: 1px solid var(--border); border-radius: 6px; flex-shrink: 0; }
-    .inventory-body { flex: 1; min-width: 0; }
-    .inventory-title { font-weight: 500; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .inventory-meta { font-size: .72rem; color: var(--text2); }
-    .btn-retrieve { padding: 4px 10px; border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: .75rem; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--panel); color: var(--text); transition: background .08s; white-space: nowrap; flex-shrink: 0; }
-    .btn-retrieve:hover { background: var(--hover); }
+    .storage-pane {
+      display: none;
+    }
+
+    .storage-pane.active {
+      display: block;
+    }
+
+    .inventory-empty {
+      font-size: .8rem;
+      color: var(--text2);
+      padding: 4px 0;
+    }
+
+    .inventory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inventory-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel2);
+      flex-shrink: 0;
+    }
+
+    .inventory-icon {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .inventory-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inventory-title {
+      font-weight: 500;
+      font-size: .85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inventory-meta {
+      font-size: .72rem;
+      color: var(--text2);
+    }
+
+    .btn-retrieve {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: .75rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      transition: background .08s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-retrieve:hover {
+      background: var(--hover);
+    }
 
     /* ── 이펙트 ── */
-    #fx-overlay { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; }
-    #fx-text { font-family: 'Black Han Sans', sans-serif; font-size: 3.2rem; opacity: 0; transform: scale(.8); text-shadow: 0 0 40px currentColor; -webkit-text-stroke: 1.5px currentColor; white-space: pre-wrap; text-align: center; line-height: 1.3; }
-    @keyframes fxIn { 0% { opacity: 0; transform: scale(.8) } 40% { opacity: 1; transform: scale(1.1) } 70% { transform: scale(.95) } 100% { opacity: 1; transform: scale(1) } }
-    @keyframes fxOut { 0% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.2) } }
-    .particle { position: fixed; pointer-events: none; z-index: 101; border-radius: 50%; animation: particle-fly .75s ease-out forwards; }
-    @keyframes particle-fly { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); } }
+    #fx-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #fx-text {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 3.2rem;
+      opacity: 0;
+      transform: scale(.8);
+      text-shadow: 0 0 40px currentColor;
+      -webkit-text-stroke: 1.5px currentColor;
+      white-space: pre-wrap;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @keyframes fxIn {
+      0% {
+        opacity: 0;
+        transform: scale(.8)
+      }
+
+      40% {
+        opacity: 1;
+        transform: scale(1.1)
+      }
+
+      70% {
+        transform: scale(.95)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    @keyframes fxOut {
+      0% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.2)
+      }
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 101;
+      border-radius: 50%;
+      animation: particle-fly .75s ease-out forwards;
+    }
+
+    @keyframes particle-fly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+      }
+    }
 
     /* ── 모달 ── */
-    .modal-bg { display: none; position: fixed; inset: 0; z-index: 200; background: var(--overlay); align-items: center; justify-content: center; }
-    .modal-bg.open { display: flex; }
-    .modal { background: var(--panel); border: 2px solid var(--border); border-radius: 16px; padding: 28px; max-width: 480px; width: 90%; }
-    .modal h2 { font-family: 'Black Han Sans', sans-serif; font-size: 1.4rem; margin-bottom: 14px; color: var(--text); }
-    .modal p { margin-bottom: 12px; line-height: 1.7; }
-    .modal-choices { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-    .choice-btn { width: 100%; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: .9rem; cursor: pointer; text-align: left; transition: border-color .08s, background .08s; }
-    .choice-btn:hover { border-color: var(--accent); background: var(--hover); }
-    .choice-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
-    .modal-actions { display: flex; gap: 10px; margin-top: 10px; }
-    .modal-actions[hidden] { display: none; }
-    .btn-modal-ok { flex: 1; padding: 10px; background: var(--accent); color: var(--on-accent); border: none; border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; cursor: pointer; }
-    .btn-modal-ok:hover { filter: brightness(1.1); }
-    .btn-modal-ok:disabled { opacity: .5; cursor: default; filter: none; }
-    .btn-modal-cancel { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--overlay);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 480px;
+      width: 90%;
+    }
+
+    .modal h2 {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .modal p {
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .modal-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: .9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .08s, background .08s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--hover);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .modal-actions[hidden] {
+      display: none;
+    }
+
+    .btn-modal-ok {
+      flex: 1;
+      padding: 10px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 10px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-modal-ok:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-modal-ok:disabled {
+      opacity: .5;
+      cursor: default;
+      filter: none;
+    }
+
+    .btn-modal-cancel {
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
     /* ── 종료 화면 ── */
-    #win-screen, #timeup-screen { display: none; position: fixed; inset: 0; background: var(--win-bg); align-items: center; justify-content: center; flex-direction: column; gap: 18px; text-align: center; padding: 24px; }
-    #win-screen { z-index: 300; gap: 20px; }
-    #timeup-screen { z-index: 310; }
-    #win-screen.open, #timeup-screen.open { display: flex; }
-    #win-screen h1 { font-size: 3rem; color: var(--text); }
-    #win-screen p, #timeup-screen p { color: var(--text2); }
-    #win-screen p { font-size: 1.1rem; }
-    #timeup-screen h1 { font-size: 2.6rem; color: var(--red); }
-    .timeup-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(660px, 100%); }
-    .timeup-stat { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
-    .timeup-stat-label { color: var(--text2); font-size: .82rem; }
-    .timeup-stat-value { color: var(--text); font-size: 1.1rem; }
-    #btn-restart, #btn-timeup-restart { padding: 14px 32px; font-size: 1.05rem; background: var(--accent); color: var(--on-accent); border: none; border-radius: 12px; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; cursor: pointer; transition: filter .08s, transform .06s; }
-    #btn-restart { padding: 14px 40px; }
-    #btn-restart:hover, #btn-timeup-restart:hover { filter: brightness(1.12); }
-    #btn-restart:active, #btn-timeup-restart:active { transform: scale(.97); }
-    body.game-ended #main, body.game-ended #scene-nav { pointer-events: none; }
+    #win-screen,
+    #timeup-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--win-bg);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #win-screen {
+      z-index: 300;
+      gap: 20px;
+    }
+
+    #timeup-screen {
+      z-index: 310;
+    }
+
+    #win-screen.open,
+    #timeup-screen.open {
+      display: flex;
+    }
+
+    #win-screen h1 {
+      font-size: 3rem;
+      color: var(--text);
+    }
+
+    #win-screen p,
+    #timeup-screen p {
+      color: var(--text2);
+    }
+
+    #win-screen p {
+      font-size: 1.1rem;
+    }
+
+    #timeup-screen h1 {
+      font-size: 2.6rem;
+      color: var(--red);
+    }
+
+    .timeup-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: min(660px, 100%);
+    }
+
+    .timeup-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .timeup-stat-label {
+      color: var(--text2);
+      font-size: .82rem;
+    }
+
+    .timeup-stat-value {
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    #btn-restart,
+    #btn-timeup-restart {
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 12px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: filter .08s, transform .06s;
+    }
+
+    #btn-restart {
+      padding: 14px 40px;
+    }
+
+    #btn-restart:hover,
+    #btn-timeup-restart:hover {
+      filter: brightness(1.12);
+    }
+
+    #btn-restart:active,
+    #btn-timeup-restart:active {
+      transform: scale(.97);
+    }
+
+    body.game-ended #main,
+    body.game-ended #scene-nav {
+      pointer-events: none;
+    }
 
     /* ── 시작 화면 ── */
-    #start-screen { position: fixed; inset: 0; z-index: 500; background: var(--win-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; backdrop-filter: blur(3px); }
-    #start-screen.hidden { animation: fadeOutScreen .2s ease forwards; pointer-events: none; }
-    @keyframes fadeOutScreen { to { opacity: 0; } }
-    .start-title { font-family: 'Black Han Sans', sans-serif; font-size: 4rem; color: var(--text); letter-spacing: 4px; text-align: center; }
-    .start-sub { color: var(--text2); font-size: 1rem; letter-spacing: 1px; }
-    #btn-start { margin-top: 8px; padding: 16px 56px; font-size: 1.15rem; background: var(--accent); color: var(--on-accent); border: none; border-radius: 14px; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; cursor: pointer; transition: filter .08s, transform .06s; }
-    #btn-start:hover { filter: brightness(1.12); }
-    #btn-start:active { transform: scale(.97); }
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--win-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      backdrop-filter: blur(3px);
+    }
+
+    #start-screen.hidden {
+      animation: fadeOutScreen .2s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeOutScreen {
+      to {
+        opacity: 0;
+      }
+    }
+
+    .start-title {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 4rem;
+      color: var(--text);
+      letter-spacing: 4px;
+      text-align: center;
+    }
+
+    .start-sub {
+      color: var(--text2);
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    #btn-start {
+      margin-top: 8px;
+      padding: 16px 56px;
+      font-size: 1.15rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 14px;
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: filter .08s, transform .06s;
+    }
+
+    #btn-start:hover {
+      filter: brightness(1.12);
+    }
+
+    #btn-start:active {
+      transform: scale(.97);
+    }
 
     /* ── 설정 ── */
-    #settings-btn { position: fixed; bottom: 24px; right: 24px; z-index: 160; width: 46px; height: 46px; border-radius: 50%; background: var(--panel); border: 1px solid var(--border); color: var(--text2); font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 16px var(--shadow); transition: background .08s; }
-    #settings-btn:hover { background: var(--panel2); }
-    #settings-panel { position: fixed; bottom: 80px; right: 24px; z-index: 160; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; width: 240px; box-shadow: 0 8px 28px var(--shadow); display: none; flex-direction: column; gap: 14px; }
-    #settings-panel.open { display: flex; }
-    .settings-title { font-family: 'Black Han Sans', sans-serif; font-size: 1rem; color: var(--text); border-bottom: 2px solid var(--accent2); padding-bottom: 8px; }
-    .settings-row { display: flex; flex-direction: column; gap: 6px; }
-    .settings-label { font-size: .8rem; color: var(--text2); display: flex; justify-content: space-between; align-items: center; }
-    .settings-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .btn-setting { width: 100%; padding: 9px; background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: .88rem; font-weight: 500; cursor: pointer; transition: background .08s; }
-    .btn-setting:hover { background: var(--hover); }
-    .btn-setting.danger { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-    .btn-setting.danger:hover { background: var(--accent); filter: brightness(1.12); }
-    .btn-setting.danger.armed { filter: brightness(.75); }
+    #settings-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 160;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 16px var(--shadow);
+      transition: background .08s;
+    }
+
+    #settings-btn:hover {
+      background: var(--panel2);
+    }
+
+    #settings-panel {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      z-index: 160;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      width: 240px;
+      box-shadow: 0 8px 28px var(--shadow);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #settings-panel.open {
+      display: flex;
+    }
+
+    .settings-title {
+      font-family: 'S-Core Dream', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      border-bottom: 2px solid var(--accent2);
+      padding-bottom: 8px;
+    }
+
+    .settings-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-label {
+      font-size: .8rem;
+      color: var(--text2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .settings-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-setting {
+      width: 100%;
+      padding: 9px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: 'S-Core Dream', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .08s;
+    }
+
+    .btn-setting:hover {
+      background: var(--hover);
+    }
+
+    .btn-setting.danger {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-setting.danger:hover {
+      background: var(--accent);
+      filter: brightness(1.12);
+    }
+
+    .btn-setting.danger.armed {
+      filter: brightness(.75);
+    }
 
     /* ── 메뉴바 및 장면 ── */
-    #scene-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: min(1068px, calc(100% - 32px)); margin: 12px auto 0; padding: 7px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 3px 12px var(--shadow); }
-    .scene-tab { min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; border: 1px solid transparent; border-bottom: 3px solid transparent; border-radius: 9px; background: transparent; color: var(--text2); font: 500 .9rem 'Noto Sans KR', sans-serif; cursor: pointer; touch-action: manipulation; transition: background .08s, color .08s, border-color .08s; }
-    .scene-tab b { font-weight: inherit; }
-    .scene-tab span { font-size: 1.05rem; }
-    .scene-tab.active { color: var(--text); background: var(--panel2); border-color: var(--border); }
-    .scene-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .scene-container { width: min(1100px, 100%); margin: 0 auto; padding: 20px 16px 48px; position: relative; z-index: 1; }
-    .scene { display: none; }
-    .scene.active { display: block; }
-    .scene-heading { margin: 4px 0 18px; }
-    .scene-heading > span { color: var(--accent); font-size: .66rem; font-weight: 600; letter-spacing: 2.5px; }
-    .scene-heading h2 { margin-top: 5px; font: 1.65rem 'Black Han Sans', sans-serif; color: var(--text); }
-    .scene-heading p { margin-top: 5px; color: var(--text2); font-size: .84rem; }
-    .scene-content { display: grid; gap: 16px; align-items: start; }
-    .student-layout { grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); }
-    .single-scene-card { max-width: 720px; }
-    .scene .card { width: 100%; }
-    .scene .card-title { min-height: 36px; }
+    #scene-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: min(1068px, calc(100% - 32px));
+      margin: 12px auto 0;
+      padding: 7px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+
+    .scene-tab {
+      min-width: 0;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text2);
+      font: 500 .9rem 'S-Core Dream', sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background .08s, color .08s, border-color .08s;
+    }
+
+    .scene-tab b {
+      font-weight: inherit;
+    }
+
+    .scene-tab span {
+      font-size: 1.05rem;
+    }
+
+    .scene-tab.active {
+      color: var(--text);
+      background: var(--panel2);
+      border-color: var(--border);
+    }
+
+    .scene-tab:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .scene-container {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene {
+      display: none;
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    .scene-heading {
+      margin: 4px 0 18px;
+    }
+
+    .scene-heading>span {
+      color: var(--accent);
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+    }
+
+    .scene-heading h2 {
+      margin-top: 5px;
+      font: 800 1.65rem 'S-Core Dream', sans-serif;
+      color: var(--text);
+    }
+
+    .scene-heading p {
+      margin-top: 5px;
+      color: var(--text2);
+      font-size: .84rem;
+    }
+
+    .scene-content {
+      display: grid;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .student-layout {
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    }
+
+    .single-scene-card {
+      max-width: 720px;
+    }
+
+    .scene .card {
+      width: 100%;
+    }
+
+    .scene .card-title {
+      min-height: 36px;
+    }
 
     /* ── 반응형 ── */
     @media(max-width:720px) {
-      #main { grid-template-columns: 1fr; }
-      h1 { font-size: 1.7rem; }
-      .stat-block { padding: 0 8px; }
-      .stat-val { font-size: .95rem; }
-      #scene-nav { width: calc(100% - 32px); margin: 10px auto 0; gap: 3px; padding: 5px; }
-      .scene-tab { min-height: 52px; flex-direction: column; gap: 2px; padding: 5px 2px; font-size: .72rem; }
-      .scene-tab span { font-size: 1.1rem; }
-      .scene-container { padding: 16px 10px calc(28px + env(safe-area-inset-bottom)); }
-      .scene-heading { margin: 2px 2px 14px; }
-      .scene-heading h2 { font-size: 1.45rem; }
-      .student-layout { grid-template-columns: minmax(0, 1fr); }
-      .single-scene-card { max-width: none; }
-      .scene .card { padding: 14px; border-radius: 13px; }
-      #student-display { padding: 14px 4px; gap: 10px; }
-      #student-image-box { width: 132px; height: 132px; }
-      #student-name { font-size: 1.35rem; }
-      .btn-row { gap: 8px; }
-      .btn { min-height: 58px; height: auto; padding: 9px 5px; font-size: .88rem; }
-      .action-price { font-size: .7rem; }
-      .btn-store { min-height: 36px; height: 36px; padding: 0 12px; }
-      .btn-vend { min-height: 64px; padding: 10px; }
-      #settings-btn { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 44px; height: 44px; }
-      #settings-panel { right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); width: min(260px, calc(100vw - 24px)); }
-      .modal-bg { padding: 12px; }
-      .modal { width: 100%; max-height: 90dvh; overflow-y: auto; padding: 20px 16px; }
+      #main {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .stat-block {
+        padding: 0 8px;
+      }
+
+      .stat-val {
+        font-size: .95rem;
+      }
+
+      #scene-nav {
+        width: calc(100% - 32px);
+        margin: 10px auto 0;
+        gap: 3px;
+        padding: 5px;
+      }
+
+      .scene-tab {
+        min-height: 52px;
+        flex-direction: column;
+        gap: 2px;
+        padding: 5px 2px;
+        font-size: .72rem;
+      }
+
+      .scene-tab span {
+        font-size: 1.1rem;
+      }
+
+      .scene-container {
+        padding: 16px 10px calc(28px + env(safe-area-inset-bottom));
+      }
+
+      .scene-heading {
+        margin: 2px 2px 14px;
+      }
+
+      .scene-heading h2 {
+        font-size: 1.45rem;
+      }
+
+      .student-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .single-scene-card {
+        max-width: none;
+      }
+
+      .scene .card {
+        padding: 14px;
+        border-radius: 13px;
+      }
+
+      #student-display {
+        padding: 14px 4px;
+        gap: 10px;
+      }
+
+      #student-image-box {
+        width: 132px;
+        height: 132px;
+      }
+
+      #student-name {
+        font-size: 1.35rem;
+      }
+
+      .btn-row {
+        gap: 8px;
+      }
+
+      .btn {
+        min-height: 58px;
+        height: auto;
+        padding: 9px 5px;
+        font-size: .88rem;
+      }
+
+      .action-price {
+        font-size: .7rem;
+      }
+
+      .btn-store {
+        min-height: 36px;
+        height: 36px;
+        padding: 0 12px;
+      }
+
+      .btn-vend {
+        min-height: 64px;
+        padding: 10px;
+      }
+
+      #settings-btn {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+
+      #settings-panel {
+        right: 12px;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        width: min(260px, calc(100vw - 24px));
+      }
+
+      .modal-bg {
+        padding: 12px;
+      }
+
+      .modal {
+        width: 100%;
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 20px 16px;
+      }
     }
+
     @media(max-width:560px) {
-      .timeup-stats { grid-template-columns: 1fr; gap: 8px; max-width: 340px; }
-      .timeup-stat { flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 14px; }
+      .timeup-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        max-width: 340px;
+      }
+
+      .timeup-stat {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+      }
     }
+
     @media(max-width:360px) {
-      .scene-tab { font-size: .66rem; }
-      .scene-tab span { font-size: 1rem; }
+      .scene-tab {
+        font-size: .66rem;
+      }
+
+      .scene-tab span {
+        font-size: 1rem;
+      }
     }
   </style>
 </head>
@@ -312,27 +1382,42 @@
           <span class="luck-timer-label" id="luck-timer-label"></span>
         </div>
         <span id="game-timer-value">03:00</span>
-        <div class="game-timer-track"><div class="game-timer-fill" id="game-timer-fill"></div></div>
+        <div class="game-timer-track">
+          <div class="game-timer-fill" id="game-timer-fill"></div>
+        </div>
       </div>
     </div>
   </header>
 
   <nav id="scene-nav" aria-label="학교 메뉴">
-    <button class="scene-tab active" data-scene="student-scene" onclick="switchScene('student-scene')"><b>학생 강화</b></button>
+    <button class="scene-tab active" data-scene="student-scene" onclick="switchScene('student-scene')"><b>학생
+        강화</b></button>
     <button class="scene-tab" data-scene="store-scene" onclick="switchScene('store-scene')"><b>자판기</b></button>
   </nav>
 
   <main id="main" class="scene-container">
     <section class="scene active" id="student-scene" aria-labelledby="student-scene-title">
-      <div class="scene-heading"><h2 id="student-scene-title">🎓 학생 강화</h2><p>학생을 강화하세요!</p></div>
+      <div class="scene-heading">
+        <h2 id="student-scene-title">🎓 학생 강화</h2>
+        <p>학생을 강화하세요!</p>
+      </div>
       <div class="scene-content student-layout">
         <div class="card">
-          <div class="card-title student-card-title">현재 학생 <span class="shield-inventory" id="shield-inventory"></span></div>
+          <div class="card-title student-card-title">현재 학생 <span class="shield-inventory" id="shield-inventory"></span>
+          </div>
           <div id="student-display">
             <button class="btn btn-store btn-off" id="btn-store" onclick="storeStudent()">보관</button>
-            <div id="student-image-box"><img id="student-img" alt="학생 이미지"><div class="img-placeholder" id="img-placeholder-text">이미지가 존재하지 않음</div></div>
-            <div id="student-name">잼민이</div><div id="student-grade">단계: 0 / 24</div>
-            <div class="prob-bar-wrap"><div class="prob-bar-label"><span>강화 성공 확률</span><span id="prob-text">100%</span></div><div class="prob-bar"><div class="prob-bar-fill" id="prob-fill" style="width:100%"></div></div></div>
+            <div id="student-image-box"><img id="student-img" alt="학생 이미지">
+              <div class="img-placeholder" id="img-placeholder-text">이미지가 존재하지 않음</div>
+            </div>
+            <div id="student-name">잼민이</div>
+            <div id="student-grade">단계: 0 / 24</div>
+            <div class="prob-bar-wrap">
+              <div class="prob-bar-label"><span>강화 성공 확률</span><span id="prob-text">100%</span></div>
+              <div class="prob-bar">
+                <div class="prob-bar-fill" id="prob-fill" style="width:100%"></div>
+              </div>
+            </div>
             <div class="btn-row">
               <div class="action-group">
                 <span class="action-price" id="enhance-cost-label">필요 비용: 10G</span>
@@ -347,21 +1432,42 @@
         </div>
         <div class="card" id="storage-card">
           <div class="card-title">보관함</div>
-          <div class="storage-pane active" id="pane-students"><div id="stored-student-list" class="inventory-list"><p class="inventory-empty">보관된 학생이 없습니다</p></div></div>
+          <div class="storage-pane active" id="pane-students">
+            <div id="stored-student-list" class="inventory-list">
+              <p class="inventory-empty">보관된 학생이 없습니다</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="scene" id="store-scene" aria-labelledby="store-scene-title">
-      <div class="scene-heading"><h2 id="store-scene-title">🥤 자판기</h2><p>필요한 아이템을 구매하세요!</p></div>
-      <div class="scene-content single-scene-card"><div class="card">
-        <div class="card-title">자판기 <span class="vend-lv-badge" id="vend-lv-text"> Lv.1</span><button class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span id="vend-upgrade-cost">1,000G</span></button></div>
-        <div class="vend-row">
-          <button class="btn-vend" onclick="openExam()"><div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span></div><span class="vend-price">1,000G</span></button>
-          <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)"><div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">1,000G</span></span></button>
-          <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)"><div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">15초간 모든 강화 확률 2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span></button>
+      <div class="scene-heading">
+        <h2 id="store-scene-title">🥤 자판기</h2>
+        <p>필요한 아이템을 구매하세요!</p>
+      </div>
+      <div class="scene-content single-scene-card">
+        <div class="card">
+          <div class="card-title"><span class="vend-lv-badge" id="vend-lv-text">LEVEL.1</span><button
+              class="btn-vend-upgrade" id="btn-vend-upgrade" onclick="upgradeVend()">🔧 강화 — <span
+                id="vend-upgrade-cost">1,000G</span></button></div>
+          <div class="vend-row">
+            <button class="btn-vend" onclick="openExam()">
+              <div class="vend-info"><span class="vend-name">📝 지필고사</span><span class="vend-desc">문제를 맞히면 골드 획득</span>
+              </div><span class="vend-price">1,000G</span>
+            </button>
+            <button class="btn-vend locked" id="vend-btn-shield" onclick="vendLocked(2)">
+              <div class="vend-info"><span class="vend-name">🧻 휴지 <span id="shield-count">(보유: 0개)</span></span><span
+                  class="vend-desc">강화 실패 시 초기화 1회 방어</span></div><span class="vend-price-wrap">🔒 <span
+                  class="vend-price">1,000G</span></span>
+            </button>
+            <button class="btn-vend locked" id="vend-btn-luck" onclick="vendLocked(3)">
+              <div class="vend-info"><span class="vend-name">🍺 에너지 드링크</span><span class="vend-desc">15초간 모든 강화 확률
+                  2배</span></div><span class="vend-price-wrap">🔒 <span class="vend-price">15,000G</span></span>
+            </button>
+          </div>
         </div>
-      </div></div>
+      </div>
     </section>
 
   </main>
@@ -386,27 +1492,38 @@
 
   <!-- 게임 클리어 -->
   <div id="win-screen">
-    <h1>🎓 축하합니다! 🎓</h1>
+    <h1>졸업 성공</h1>
     <p>용인고를 성공적으로 졸업했습니다.</p>
-    <p id="win-stats"></p>
+    <div id="win-stats" class="timeup-stats">
+      <div class="timeup-stat"><span class="timeup-stat-label">최대 도달 단계</span><strong class="timeup-stat-value"
+          id="win-max-stage"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value"
+          id="win-failures"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value"
+          id="win-gold"></strong></div>
+    </div>
     <button id="btn-restart" onclick="resetGame()">재입학하기</button>
   </div>
 
   <!-- 제한 시간 종료 -->
   <div id="timeup-screen">
-    <h1>⏰ 시간 종료</h1>
-    <p>제한 시간이 종료되었습니다.</p>
+    <h1 id="timeup-title">시간 종료</h1>
+    <p id="timeup-message">제한 시간이 종료되었습니다.</p>
     <div id="timeup-stats" class="timeup-stats">
-      <div class="timeup-stat"><span class="timeup-stat-label">최대 도달 단계</span><strong class="timeup-stat-value" id="timeup-max-stage"></strong></div>
-      <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value" id="timeup-failures"></strong></div>
-      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value" id="timeup-gold"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">최대 도달 단계</span><strong class="timeup-stat-value"
+          id="timeup-max-stage"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value"
+          id="timeup-failures"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value"
+          id="timeup-gold"></strong></div>
     </div>
+    <button id="btn-restart" onclick="resetGame()">재입학하기</button>
   </div>
 
   <!-- 시작 화면 -->
   <div id="start-screen">
     <div class="start-title">학생<br>강화하기</div>
-    <div class="start-sub">학생을 강화하고 용인고를 졸업하세요!</div>
+    <div class="start-sub">학생을 강화하여 용인고를 졸업하세요!</div>
     <button id="btn-start" onclick="startGame()">입학하기</button>
   </div>
 
@@ -500,11 +1617,15 @@
     let examResolved = false;
     let gameStarted = false;
     let gameEnded = false;
+    let gameEndReason = null;
     const GAME_TIME_LIMIT = 180000;
     const LUCK_DURATION = 15;
     let gameTimeRemaining = GAME_TIME_LIMIT;
     let gameTimerInterval = null;
     let gameTimerDeadline = null;
+    let luckDeadline = null;
+    const GAME_STATE_KEY = 'studentEnhanceGameState';
+    let storageErrorReported = false;
 
     const stageImages = Object.fromEntries(
       STAGES.map((_, i) => [i, `images/${i}.png`])
@@ -513,13 +1634,117 @@
     // ═══════════════════════════════════════════
     //  초기화
     // ═══════════════════════════════════════════
+    function isValidGameState(state) {
+      return state && state.version === 1
+        && Number.isSafeInteger(state.gold) && state.gold >= 0
+        && Number.isInteger(state.stage) && state.stage >= 0 && state.stage < STAGES.length
+        && Number.isInteger(state.shields) && state.shields >= 0
+        && Number.isInteger(state.failureCount) && state.failureCount >= 0
+        && Number.isInteger(state.vendLv) && state.vendLv >= 1 && state.vendLv <= 3
+        && Array.isArray(state.storage)
+        && state.storage.every(item => item && Number.isInteger(item.stage) && item.stage > 0 && item.stage < STAGES.length)
+        && Number.isInteger(state.maxStage) && state.maxStage >= 0 && state.maxStage < STAGES.length
+        && typeof state.luckActive === 'boolean'
+        && Number.isInteger(state.luckRemaining) && state.luckRemaining >= 0 && state.luckRemaining <= LUCK_DURATION
+        && (state.luckDeadline === null || Number.isFinite(state.luckDeadline))
+        && typeof state.gameStarted === 'boolean'
+        && typeof state.gameEnded === 'boolean'
+        && (state.gameEndReason === null || state.gameEndReason === 'win' || state.gameEndReason === 'timeup' || state.gameEndReason === 'quit')
+        && state.gameEnded === (state.gameEndReason !== null)
+        && Number.isFinite(state.gameTimeRemaining) && state.gameTimeRemaining >= 0 && state.gameTimeRemaining <= GAME_TIME_LIMIT
+        && (state.gameTimerDeadline === null || Number.isFinite(state.gameTimerDeadline))
+        && (!state.gameStarted || Number.isFinite(state.gameTimerDeadline))
+        && (state.luckActive === (state.luckDeadline !== null))
+        && (!state.gameEnded || state.gameStarted);
+    }
+
+    function saveGameState() {
+      const state = {
+        version: 1,
+        gold,
+        stage,
+        shields,
+        failureCount,
+        vendLv,
+        storage,
+        maxStage,
+        luckActive,
+        luckRemaining,
+        luckDeadline,
+        gameStarted,
+        gameEnded,
+        gameEndReason,
+        gameTimeRemaining,
+        gameTimerDeadline,
+      };
+      try {
+        localStorage.setItem(GAME_STATE_KEY, JSON.stringify(state));
+        storageErrorReported = false;
+      } catch (error) {
+        if (!storageErrorReported) console.error('게임 진행 정보를 저장하지 못했습니다:', error);
+        storageErrorReported = true;
+      }
+    }
+
+    function restoreGameState() {
+      try {
+        const saved = localStorage.getItem(GAME_STATE_KEY);
+        if (!saved) return;
+        const state = JSON.parse(saved);
+        if (!isValidGameState(state)) {
+          console.error('저장된 게임 정보가 올바르지 않아 새 게임으로 시작합니다.');
+          return;
+        }
+        gold = state.gold;
+        stage = state.stage;
+        shields = state.shields;
+        failureCount = state.failureCount;
+        vendLv = state.vendLv;
+        storage = state.storage;
+        maxStage = state.maxStage;
+        luckActive = state.luckActive;
+        luckRemaining = state.luckRemaining;
+        luckDeadline = state.luckDeadline;
+        gameStarted = state.gameStarted;
+        gameEnded = state.gameEnded;
+        gameEndReason = state.gameEndReason;
+        gameTimeRemaining = state.gameTimeRemaining;
+        gameTimerDeadline = state.gameTimerDeadline;
+
+        if (gameStarted && !gameEnded) {
+          gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
+          if (luckActive) {
+            luckRemaining = Math.max(0, Math.ceil((luckDeadline - Date.now()) / 1000));
+            if (luckRemaining === 0) {
+              luckActive = false;
+              luckDeadline = null;
+            }
+          }
+        }
+      } catch (error) {
+        console.error('게임 진행 정보를 불러오지 못했습니다:', error);
+      }
+    }
+
     function init() {
       const img = document.getElementById('student-img');
       const placeholder = document.getElementById('img-placeholder-text');
       img.onerror = () => { img.style.display = 'none'; placeholder.style.display = ''; };
       img.onload = () => { img.style.display = 'block'; placeholder.style.display = 'none'; };
+      restoreGameState();
+      document.documentElement.setAttribute('data-theme', isDark ? '' : 'light');
+      document.getElementById('btn-theme').textContent = isDark ? '화이트 모드로' : '다크 모드로';
+      const startScreen = document.getElementById('start-screen');
+      if (gameStarted && startScreen) startScreen.remove();
       updateUI();
-      updateGameTimerUI();
+      if (gameEnded) {
+        renderEndScreen();
+      } else if (gameStarted) {
+        startGameTimer(gameTimerDeadline);
+        if (luckActive) startLuckTimer();
+      } else {
+        updateGameTimerUI();
+      }
     }
 
     function fmtG(n) {
@@ -574,7 +1799,7 @@
       updateLuckTimerUI();
 
       // 자판기 레벨
-      document.getElementById('vend-lv-text').textContent = ' Lv.' + vendLv;
+      document.getElementById('vend-lv-text').textContent = 'LEVEL.' + vendLv;
       const uvBtn = document.getElementById('btn-vend-upgrade');
       const condMet = vendLv >= 3 || maxStage >= VEND_REQ[vendLv + 1];
       uvBtn.classList.toggle('btn-off', vendLv >= 3 || !condMet);
@@ -582,7 +1807,7 @@
         uvBtn.textContent = '최대 레벨';
       } else if (!condMet) {
         const req = VEND_REQ[vendLv + 1];
-        uvBtn.innerHTML = '조건: ' + STAGES[req].name + ' 도달 <span class="vend-req-badge">미충족</span>';
+        uvBtn.innerHTML = '조건: ' + STAGES[req].name + '<span class="vend-req-badge">미충족</span>';
       } else {
         uvBtn.innerHTML = '강화 — <span id="vend-upgrade-cost">' + fmtG(vendLv === 1 ? 1000 : 5000) + '</span>';
       }
@@ -593,6 +1818,7 @@
 
       // 보관함
       updateInventoryUI();
+      saveGameState();
     }
 
     // ═══════════════════════════════════════════
@@ -685,20 +1911,28 @@
       gold -= 15000;
       luckActive = true;
       luckRemaining = LUCK_DURATION;
+      luckDeadline = Date.now() + LUCK_DURATION * 1000;
       playLuckStart();
       showFx('확률 x2!', C('accent2'));
       updateUI();
+      startLuckTimer();
+    }
+
+    function startLuckTimer() {
       if (luckInterval) clearInterval(luckInterval);
       luckInterval = setInterval(() => {
-        luckRemaining--;
+        luckRemaining = Math.max(0, Math.ceil((luckDeadline - Date.now()) / 1000));
         if (luckRemaining <= 0) {
           clearInterval(luckInterval);
+          luckInterval = null;
           luckActive = false;
+          luckDeadline = null;
           playLuckEnd();
           showFx('확률 x2 종료', C('text2'));
           updateUI();
         } else {
           updateLuckTimerUI();
+          saveGameState();
         }
       }, 1000);
     }
@@ -923,12 +2157,19 @@
       label.textContent = `🍀 확률 강화 ${minutesText}:${secondsText}`;
     }
 
-    function startGameTimer() {
+    function startGameTimer(deadline = null) {
       if (gameTimerInterval) clearInterval(gameTimerInterval);
       gameStarted = true;
       gameEnded = false;
-      gameTimerDeadline = Date.now() + gameTimeRemaining;
+      gameEndReason = null;
+      gameTimerDeadline = Number.isFinite(deadline) ? deadline : Date.now() + gameTimeRemaining;
+      gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
       updateGameTimerUI();
+      saveGameState();
+      if (gameTimeRemaining <= 0) {
+        showTimeUp();
+        return;
+      }
       gameTimerInterval = setInterval(() => {
         if (gameEnded) return;
         gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
@@ -945,12 +2186,44 @@
       gameTimerInterval = null;
       luckInterval = null;
       document.getElementById('exam-modal').classList.remove('open');
-      document.getElementById('timeup-max-stage').textContent = STAGES[maxStage].name;
-      document.getElementById('timeup-failures').textContent = `${failureCount}회`;
-      document.getElementById('timeup-gold').textContent = fmtG(gold);
-      document.getElementById('timeup-screen').classList.add('open');
-      document.body.classList.add('game-ended');
+      gameEndReason = 'timeup';
+      renderEndScreen();
+      saveGameState();
       playError();
+    }
+
+    function showQuitScreen() {
+      if (gameEnded) return;
+      gameEnded = true;
+      if (gameTimerInterval) clearInterval(gameTimerInterval);
+      if (luckInterval) clearInterval(luckInterval);
+      gameTimerInterval = null;
+      luckInterval = null;
+      document.getElementById('exam-modal').classList.remove('open');
+      gameEndReason = 'quit';
+      cancelRestart();
+      document.getElementById('settings-panel').classList.remove('open');
+      renderEndScreen();
+      saveGameState();
+    }
+
+    function renderEndScreen() {
+      document.body.classList.add('game-ended');
+      if (gameEndReason === 'win') {
+        document.getElementById('win-max-stage').textContent = STAGES[maxStage].name;
+        document.getElementById('win-failures').textContent = `${failureCount}회`;
+        document.getElementById('win-gold').textContent = fmtG(gold);
+        document.getElementById('win-screen').classList.add('open');
+      } else if (gameEndReason === 'timeup' || gameEndReason === 'quit') {
+        const quit = gameEndReason === 'quit';
+        document.getElementById('timeup-title').textContent = quit ? '자퇴 완료' : '시간 종료';
+        document.getElementById('timeup-message').textContent =
+          quit ? '자퇴했습니다. 지금까지의 기록입니다.' : '제한 시간이 종료되었습니다.';
+        document.getElementById('timeup-max-stage').textContent = STAGES[maxStage].name;
+        document.getElementById('timeup-failures').textContent = `${failureCount}회`;
+        document.getElementById('timeup-gold').textContent = fmtG(gold);
+        document.getElementById('timeup-screen').classList.add('open');
+      }
     }
 
     // ═══════════════════════════════════════════
@@ -963,10 +2236,9 @@
       if (luckInterval) clearInterval(luckInterval);
       gameTimerInterval = null;
       luckInterval = null;
-      document.body.classList.add('game-ended');
-      document.getElementById('win-stats').textContent =
-        `잔여 골드: ${fmtG(gold)}`;
-      document.getElementById('win-screen').classList.add('open');
+      gameEndReason = 'win';
+      renderEndScreen();
+      saveGameState();
       spawnParticles(C('accent2'));
       spawnParticles(C('green'));
       playWin();
@@ -985,10 +2257,10 @@
       const cost = vendLv === 1 ? 1000 : 5000;
       if (gold < cost) { playError(); showFx('골드 부족!', C('red')); return; }
       gold -= cost; vendLv++;
-      playBigSuccess(); showFx('자판기 Lv.' + vendLv + '!', C('accent2')); spawnParticles(C('accent2'));
+      playBigSuccess(); showFx('LEVEL.' + vendLv + '!', C('accent2')); spawnParticles(C('accent2'));
       updateUI();
     }
-    function vendLocked(lv) { playError(); showFx('Lv.' + lv + ' 필요', C('accent2')); }
+    function vendLocked(lv) { playError(); showFx('LEVEL.' + lv + ' 필요', C('accent2')); }
     function storeStudent() {
       if (!gameStarted || gameEnded) return;
       if (stage === 0) return;
@@ -1068,7 +2340,7 @@
         btn.classList.add('armed');
         btn.addEventListener('mouseleave', cancelRestart, { once: true });
       } else {
-        window.location.reload();
+        showQuitScreen();
       }
     }
     function cancelRestart() {
@@ -1090,10 +2362,12 @@
       maxStage = 0;
       luckActive = false;
       luckRemaining = 0;
+      luckDeadline = null;
       if (luckInterval) clearInterval(luckInterval);
       luckInterval = null;
       gameTimeRemaining = GAME_TIME_LIMIT;
       gameEnded = false;
+      gameEndReason = null;
       document.body.classList.remove('game-ended');
       document.getElementById('win-screen').classList.remove('open');
       document.getElementById('timeup-screen').classList.remove('open');
@@ -1101,9 +2375,7 @@
       else updateGameTimerUI();
       updateUI();
     }
-
-
-    // 메뉴바 기반 장면 전환: 각 기능은 모달이 아닌 메인 화면의 독립 장면입니다.
+    
     function switchScene(sceneId) {
       const target = document.getElementById(sceneId);
       if (!target || !target.classList.contains('scene')) return;
