@@ -868,7 +868,7 @@
 
     .timeup-stats {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       width: min(660px, 100%);
     }
@@ -1499,8 +1499,10 @@
           id="win-max-stage"></strong></div>
       <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value"
           id="win-failures"></strong></div>
-      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value"
-          id="win-gold"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">남은 시간</span><strong class="timeup-stat-value"
+          id="win-time"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">점수</span><strong class="timeup-stat-value"
+          id="win-score"></strong></div>
     </div>
     <button id="btn-restart" onclick="resetGame()">재입학하기</button>
   </div>
@@ -1514,8 +1516,10 @@
           id="timeup-max-stage"></strong></div>
       <div class="timeup-stat"><span class="timeup-stat-label">누적 실패</span><strong class="timeup-stat-value"
           id="timeup-failures"></strong></div>
-      <div class="timeup-stat"><span class="timeup-stat-label">남은 금액</span><strong class="timeup-stat-value"
-          id="timeup-gold"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">남은 시간</span><strong class="timeup-stat-value"
+          id="timeup-time"></strong></div>
+      <div class="timeup-stat"><span class="timeup-stat-label">점수</span><strong class="timeup-stat-value"
+          id="timeup-score"></strong></div>
     </div>
     <button id="btn-restart" onclick="resetGame()">재입학하기</button>
   </div>
@@ -2130,16 +2134,28 @@
     // ═══════════════════════════════════════════
     //  3분 제한 시간
     // ═══════════════════════════════════════════
+    function getRemainingSeconds() {
+      return Math.ceil(gameTimeRemaining / 1000);
+    }
+
+    function formatGameTime(seconds) {
+      const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secondsText = String(seconds % 60).padStart(2, '0');
+      return `${minutesText}:${secondsText}`;
+    }
+
+    function getScore() {
+      return getRemainingSeconds() + 50 * maxStage ** 2;
+    }
+
     function updateGameTimerUI() {
       const label = document.getElementById('game-timer-label');
       const value = document.getElementById('game-timer-value');
       const fill = document.getElementById('game-timer-fill');
       if (!label || !value || !fill) return;
-      const seconds = Math.ceil(gameTimeRemaining / 1000);
-      const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const secondsText = String(seconds % 60).padStart(2, '0');
+      const seconds = getRemainingSeconds();
       label.textContent = '남은 시간';
-      value.textContent = `${minutesText}:${secondsText}`;
+      value.textContent = formatGameTime(seconds);
       fill.style.width = `${Math.max(0, gameTimeRemaining / GAME_TIME_LIMIT * 100)}%`;
       fill.classList.toggle('luck-active', luckActive);
       if (gameTimeRemaining <= 60000) value.style.color = 'var(--red)';
@@ -2180,6 +2196,7 @@
 
     function showTimeUp() {
       if (gameEnded) return;
+      gameTimeRemaining = 0;
       gameEnded = true;
       if (gameTimerInterval) clearInterval(gameTimerInterval);
       if (luckInterval) clearInterval(luckInterval);
@@ -2194,6 +2211,7 @@
 
     function showQuitScreen() {
       if (gameEnded) return;
+      gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
       gameEnded = true;
       if (gameTimerInterval) clearInterval(gameTimerInterval);
       if (luckInterval) clearInterval(luckInterval);
@@ -2212,7 +2230,8 @@
       if (gameEndReason === 'win') {
         document.getElementById('win-max-stage').textContent = STAGES[maxStage].name;
         document.getElementById('win-failures').textContent = `${failureCount}회`;
-        document.getElementById('win-gold').textContent = fmtG(gold);
+        document.getElementById('win-time').textContent = formatGameTime(getRemainingSeconds());
+        document.getElementById('win-score').textContent = getScore().toLocaleString('ko-KR');
         document.getElementById('win-screen').classList.add('open');
       } else if (gameEndReason === 'timeup' || gameEndReason === 'quit') {
         const quit = gameEndReason === 'quit';
@@ -2221,7 +2240,8 @@
           quit ? '자퇴했습니다. 지금까지의 기록입니다.' : '제한 시간이 종료되었습니다.';
         document.getElementById('timeup-max-stage').textContent = STAGES[maxStage].name;
         document.getElementById('timeup-failures').textContent = `${failureCount}회`;
-        document.getElementById('timeup-gold').textContent = fmtG(gold);
+        document.getElementById('timeup-time').textContent = formatGameTime(getRemainingSeconds());
+        document.getElementById('timeup-score').textContent = getScore().toLocaleString('ko-KR');
         document.getElementById('timeup-screen').classList.add('open');
       }
     }
@@ -2231,6 +2251,7 @@
     // ═══════════════════════════════════════════
     function showWin() {
       if (gameEnded) return;
+      gameTimeRemaining = Math.max(0, gameTimerDeadline - Date.now());
       gameEnded = true;
       if (gameTimerInterval) clearInterval(gameTimerInterval);
       if (luckInterval) clearInterval(luckInterval);
